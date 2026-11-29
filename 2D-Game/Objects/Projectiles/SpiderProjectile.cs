@@ -18,11 +18,13 @@ namespace _2D_Game
         public Vector2 TravelingDirection { get; set; }
         public ISprite ProjectileSprite { get; set; }
         public float DespawnTimer { get; set; }
+        public int Damage { get; set; }
         public int projectileSpeed = 5;
         public ICollisionHandler CollisionHandler { get; set; }
 
         public SpiderProjectile(Vector2 position, Vector2 targetPosition, ISprite sprite)
         {
+            Damage = 1;
             this.Position = position;
             Vector2 target = targetPosition - position;
             target.Normalize();

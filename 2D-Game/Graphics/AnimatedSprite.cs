@@ -104,25 +104,13 @@ namespace _2D_Game
          
             if (!Paused)
             {
-                //Time since the last frame was updated
                 TimeSinceLastFrame += gameTime.ElapsedGameTime;
-
-                //If the time that has passed is = or greater than the framerate
-                //Its time to update the animation
                 if (TimeSinceLastFrame >= Animation.FrameRate)
-                { 
-                    //Subtract the rate at which the animation plays
-                    //From the time checking variable
+                {
                     TimeSinceLastFrame -= Animation.FrameRate;
-
-                    //Remove the reference to the last frame of animation and set
-                    //the current sprite to the new frame reference
                     this.SourceRectangle = Animation.Frames.Dequeue();
                     Animation.Frames.Enqueue(this.SourceRectangle);
                     Animation.FrameIndex++;
-
-                    //The helper variable FrameIndex is used to pause progress on a loop and return
-                    //If needed
                     if(Animation.FrameIndex >= Animation.Frames.Count && Animation.Loops)
                     {
                         Animation.FrameIndex = 0;

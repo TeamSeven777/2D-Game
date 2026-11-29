@@ -8,7 +8,7 @@ namespace _2D_Game
         public ExplosiveItem(Sprite icon) : base("Explosive", icon, 99) { }
         public override void Collect()
         {
-            WeaponInventory.Instance.ChangeAmmo(Tool.Dynamite, 10);
+                WeaponInventory.Instance.ChangeAmmo(Tool.Dynamite, 10);
         }
         public override void Use()
         {

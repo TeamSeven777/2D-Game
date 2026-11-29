@@ -104,13 +104,11 @@ namespace _2D_Game
             IObstacle[] fence = new IObstacle[144];
             if (type.Equals("FenceNS", StringComparison.OrdinalIgnoreCase))
             {
-                for (int i = (int)(position.X); i < (position.X + size.X); i += ((int)size.X / 9))
+                for (int i = (int)(position.X); i < (position.X + size.X); i += (int)(size.X / 9.5))
                 {
                     fence[count] = new Obstacle(new Vector2(120, 72), new Vector2(i, position.Y), ObstacleSpriteFactory.Instance.CreateFenceSprite(1));
                     count++;
                 }
-                if (endCorner)
-                    fence[count] = new Obstacle(new Vector2(40,72), new Vector2(fence[count].OriginPos.X+ size.X / 12, fence[count].OriginPos.X), ObstacleSpriteFactory.Instance.CreateFenceSprite(3));
             }
             else if (type.Equals("FenceEW", StringComparison.OrdinalIgnoreCase))
             {
@@ -119,8 +117,6 @@ namespace _2D_Game
                     fence[count] = new Obstacle(new Vector2(40, 72), new Vector2(position.X, i), ObstacleSpriteFactory.Instance.CreateFenceSprite(2));
                     count++;
                 }
-                if (endCorner)
-                    fence[count] = new Obstacle(new Vector2(40, 72), new Vector2(fence[count].OriginPos.X,fence[count].OriginPos.Y + size.Y/12), ObstacleSpriteFactory.Instance.CreateFenceSprite(3));
             }
             else
             {

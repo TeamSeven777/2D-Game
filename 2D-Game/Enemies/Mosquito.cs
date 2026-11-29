@@ -8,6 +8,7 @@ namespace _2D_Game
     {
         public Vector2 Position { get; set; }
         public int Health   { get; set; }
+        public bool isFlying { get; set; }
         private bool isDamaged = false;
         private double IFrames = 0.5;
         private double IFramesTimer = 0;
@@ -49,7 +50,7 @@ namespace _2D_Game
             this.sprite = sprite;
             this.startPosition = startPosition;
             Position = startPosition;
-
+            isFlying = true;
             Health = 5;
             //spin around the middle of the frame instead of the top-left corner
             sprite.Origin = new Vector2(sprite.SourceRectangle.Width / 2, sprite.SourceRectangle.Height / 2);

@@ -18,23 +18,33 @@ namespace _2D_Game
         public Vector2 TravelApex { get; set; }
         public ISprite ProjectileSprite { get; set; }
         public float DespawnTimer { get; set; }
+        public int Damage { get; set; }
         public ICollisionHandler CollisionHandler { get; set; }
 
         public PlayerProjectileBoomerang(Vector2 position, Vector2 travelingDirection, ISprite sprite)
         {
+            Damage = 1;
             this.Position = position;
+            Position.Round();
             this.Hitbox = new ProjectileHitBox(new Rectangle((int)Position.X - 32, (int)Position.Y - 32, 64, 64), HitBoxType.PlayerProjectile);
             RoomCollisionHandler.Instance.Add(this, true);
             this.CollisionHandler = new ProjectileCollisionHandler(this);
-            TravelApex = position + travelingDirection * 50;
-            this.TravelingDirection = travelingDirection;
+            TravelingDirection = travelingDirection;
+            TravelApex = position + TravelingDirection * 50;
             this.ProjectileSprite = sprite;
             ProjectileSprite.Position = Hitbox.BoundingBox.Center.ToVector2();
             DespawnTimer = 1000;
             SoundEffectFactory.Instance.PlaySoundEffect(SoundName.Boomerang, false);
 
         }
-        //TODO: Make it so that 
+        //Bandaid Fix
+        public void UpdateTravelApex()
+        {
+            if (TravelApex == Vector2.Zero)
+            {
+                TravelApex = Position + TravelingDirection * 50;
+            }
+        }
         public void Update(GameTime gt)
         {
             Hitbox.BoundingBox = new Rectangle((int)Position.X - 32, (int)Position.Y - 32, 64, 64);

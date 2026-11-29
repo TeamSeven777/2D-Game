@@ -37,15 +37,14 @@ namespace _2D_Game
                 temp = Rectangle.Intersect(temp, collider.BoundingBox);
                 if (temp.Width > temp.Height)
                 {
-                    if (this.BoundingBox.X > collider.BoundingBox.X)
+                    if (this.BoundingBox.Center.X > collider.BoundingBox.Center.X)
                         result.Add(Side.Right);
                     else
                         result.Add(Side.Left);
-
                 }
                 else
                 {
-                    if (this.BoundingBox.Y > collider.BoundingBox.Y)
+                    if (this.BoundingBox.Center.Y < collider.BoundingBox.Center.Y)
                         result.Add(Side.Top);
                     else
                         result.Add(Side.Bottom);

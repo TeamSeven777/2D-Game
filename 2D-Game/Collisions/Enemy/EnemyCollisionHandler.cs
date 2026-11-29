@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static _2D_Game.AnimatedSprite;
+using static _2D_Game.RotatingSprite;
 
 namespace _2D_Game
 {
@@ -12,15 +13,11 @@ namespace _2D_Game
     {
         IEnemy enemy;
 
-        private int knockback = 0;
-        private const int stickKnockBack = 25;
+        private int knockback = 100;
+        private const int stickKnockBack = 125;
         private const int stickDmg = 1;
-        private const int fistKnockBack = 50;
-        private const int fistDmg = 2;
-        private const int PebbleDmg = 2;
-        private const int BoomerangDmg = 1;
+        private const int fistKnockBack = 75;
         private const int ExplosiveDmg = 5;
-
 
         public EnemyCollisionHandler(IEnemy thisGuy)
         {
@@ -39,49 +36,19 @@ namespace _2D_Game
                 switch (collider.Type)
                 {
                     case (HitBoxType.PlayerAttack):
-                        //Mosquitoes can only be hit by projectiles
-                        if (enemy is Mosquito) break;
+                        //Flying Enemies can only be hit by projectiles
+                        if (enemy.isFlying) break;
                         if ((hbOwner is ITool collidedTool) && collidedTool.GetTool() != Tool.Interact) {
-                            int knockback; int dmg = stickDmg;
-                            if (collidedTool.GetTool() == Tool.Fist)
-                            {
-                                knockback = fistKnockBack;
-                                dmg = fistDmg;
-                            }
-                            else if (collidedTool.GetTool() == Tool.Stick) knockback = 25;
-                            else knockback = 10;
-                            /*float startX = enemy.Position.X;
-                            float startY = enemy.Position.Y;
-                            float kbSpeed = 0.1f;
-                            Timer kbUpdate = new Timer(10);*/                            
-                            //Then which side(s) the collision happened
+                            if (collidedTool.GetTool() == Tool.Fist) knockback = fistKnockBack;
+                            else if (collidedTool.GetTool() == Tool.Stick) knockback = stickKnockBack;
                             //TODO update for diagonal
                             //this only checks one side.
-                            switch (collidedTool.direction)
-                            {
-                                case (Direction.Left):
-                                    //TODO replace these with a class that gradually gives KB rather than Teleporting
-                                    enemy.Position = new Vector2(enemy.Position.X - knockback, enemy.Position.Y);
-                                    break;
-                                case (Direction.Right):
-                                    enemy.Position = new Vector2(enemy.Position.X + knockback, enemy.Position.Y);
-                                    break;
-                                case (Direction.Up):
-                                    enemy.Position = new Vector2(enemy.Position.X, enemy.Position.Y - knockback);
-                                    break;
-                                case (Direction.Down):
-                                    enemy.Position = new Vector2(enemy.Position.X, enemy.Position.Y + knockback);
-                                    break;
-                            }
-                            //Ouch!
-                            // player.TakeDamage(1);
-                            enemy.TakeDamage(dmg);
+                            enemy.Position += CalculateKnockBack(collidedTool.direction);
+                            enemy.TakeDamage(stickDmg);
                         }
                         break;
                     case (HitBoxType.PlayerProjectile):
-                        int projDmg = PebbleDmg;
-                        if(hbOwner is PlayerProjectileBoomerang boomerangProj) projDmg = BoomerangDmg;
-                        enemy.TakeDamage(projDmg);
+                        if (hbOwner is IProjectile projectile) enemy.TakeDamage(projectile.Damage);
                         PlayerProjectileHandler.Instance.Remove(hbOwner);
                         break;
                     case (HitBoxType.Explosion):
@@ -91,5 +58,28 @@ namespace _2D_Game
                 
             }
         }
+
+        public Vector2 CalculateKnockBack(Direction d)
+        {
+            Vector2 knockbackDirection = Vector2.Zero;
+                switch (d)
+                {
+                    case (Direction.Right):
+                        knockbackDirection.X += knockback;
+                        break;
+                    case (Direction.Left):
+                        knockbackDirection.X -= knockback;
+                        break;
+                    case (Direction.Up):
+                        knockbackDirection.Y -= knockback;
+                        break;
+                    case (Direction.Down):
+                        knockbackDirection.Y += knockback;
+                        break;
+                }
+
+            return knockbackDirection;
+        }
+
     }
 }

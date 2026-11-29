@@ -31,6 +31,7 @@ namespace _2D_Game
         public List<IObstacle> boundaries;
         public int worldWidth { get; private set; }
         public int worldHeight { get; private set; }
+        public RoomInitializer roomInitializer;
         public RoomManager roomManager;
         public Camera Camera { get; private set; }
         public Minimap minimap { get; private set; }
@@ -65,7 +66,7 @@ namespace _2D_Game
 
             CurrentDialogue = new NoDialogue();
             StateManager = new GameStateManager(this); // handles state and controllers
-            roomManager = new RoomManager();
+            roomInitializer = new RoomInitializer();
             deathHandler = new DeathHandler(this);
             
             base.Initialize();
@@ -106,7 +107,7 @@ namespace _2D_Game
            // gameGPS = new GameGPS(player.Position, roomWidth, roomHeight);
 
 
-            ItemInventory.Instance.LoadContent(Content, roomManager.CurrentRoom);
+            ItemInventory.Instance.LoadContent(Content, roomInitializer.CurrentRoom);
 
             inventorySlot = Content.Load<Texture2D>("Images/InventoryBlock2");
             highlightSlot = Content.Load<Texture2D>("Images/HighlightUIBig");
@@ -126,7 +127,10 @@ namespace _2D_Game
             int pondWidth = 200; int pondHeight = 100; int pondX = roomWidth + 200; int pondY = roomHeight + 175;
             fishingHoleSprite = Content.Load<Texture2D>("Sprites/fishinghole");
             fishingHole = new FishZone(new Vector2(pondX, pondY), new Vector2(pondWidth, pondHeight),new Sprite(fishingHoleSprite, fishingHoleSprite.Bounds));//pond TODO add texture
-                        
+
+            WeaponInventory.Instance.AddWeapon(new Slingshot(this.player.stateMachine), 10, true);
+            WeaponInventory.Instance.AddWeapon(new Boomerang(this.player.stateMachine), int.MaxValue, true);
+            WeaponInventory.Instance.AddWeapon(new Dynamite(this.player.stateMachine),  0, true);
 
             PlayerProjectileHandler.Instance.Initialize(ref player);
             EnemyProjectileHandler.Instance.Initialize(ref Enemies, ref player);
@@ -139,8 +143,7 @@ namespace _2D_Game
             bog.LoadContent(Content);
 
             // Load dungeon rooms and pass viewport dimensions
-            roomManager.LoadDungeon("Content/all_rooms.xml", Content, roomWidth, roomHeight);
-            roomManager.CurrentRoom.Deactivate();
+            roomManager = new RoomManager(roomInitializer.LoadDungeon("Content/all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
             Playlist.Instance.ChangeSong(SongName.TitleTheme, true);
 
         }

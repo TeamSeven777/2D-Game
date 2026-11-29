@@ -21,11 +21,13 @@ namespace _2D_Game
 
         public IHitbox Hitbox { get; set; }
         public ICollisionHandler CollisionHandler { get; set; }
+        public int Damage { get; set; }
         public float DespawnTimer { get; set; }
 
         public PlayerProjectilePebble(Vector2 position, Vector2 travelingDirection, ISprite sprite)
         {
             this.Position = position;
+            this.Damage = 2;
             this.TravelingDirection = travelingDirection;
             this.ProjectileSprite = sprite;
             this.Hitbox = new ProjectileHitBox(new Rectangle((int)position.X,(int)position.Y,64,64),HitBoxType.PlayerProjectile);

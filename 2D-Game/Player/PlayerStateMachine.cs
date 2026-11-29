@@ -57,13 +57,13 @@ namespace _2D_Game
                     toolEquiped = new Stick(this);
                     break;
                 case Tool.Slingshot:
-                    toolEquiped = new Slingshot();
+                    toolEquiped = new Slingshot(this);
                     break;
                 case Tool.Boomerang:
-                    toolEquiped = new Boomerang();
+                    toolEquiped = new Boomerang(this);
                     break;
                 case Tool.Dynamite:
-                    toolEquiped = new Dynamite();
+                    toolEquiped = new Dynamite(this);
                     break;
                 case Tool.Interact:
                     toolEquiped = new InteractTool(this);

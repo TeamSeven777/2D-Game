@@ -17,6 +17,7 @@ namespace _2D_Game
         public Vector2 TravelingDirection { get; set; }
         public IHitbox Hitbox { get; set; }
         public ISprite ProjectileSprite { get; set; }
+        public int Damage { get; set;  }
         public float DespawnTimer { get; set; }
 
         public void Update(GameTime gt);

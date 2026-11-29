@@ -101,7 +101,15 @@ namespace _2D_Game
                             break;
                     }
             }
-           
+            sb.DrawString(font, "Controls", new Vector2(20, 280), Color.White);
+            sb.DrawString(font, "Move: Arrow Keys", new Vector2(20, 310), Color.White);
+            sb.DrawString(font, "Interact / Use Item: Spacebar", new Vector2(20, 340), Color.White);
+            sb.DrawString(font, "Fist: Z", new Vector2(20, 370), Color.White);
+            sb.DrawString(font, "Stick: 1", new Vector2(20, 400), Color.White);
+            sb.DrawString(font, "Fire Ranged Weapon: 2", new Vector2(20, 430), Color.White);
+            sb.DrawString(font, "Swap Ranged Weapon: Y", new Vector2(20, 460), Color.White);
+            sb.DrawString(font, "Moonwalk: ???", new Vector2(20, 490), Color.White);
+
         }
 }
 }

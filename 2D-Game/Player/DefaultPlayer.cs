@@ -50,7 +50,7 @@ namespace _2D_Game
             Position = startPosition;
             PreviousPosition = Position;
             NextPosition = Position;
-            CurrentRangedWeapon = new Slingshot();
+            CurrentRangedWeapon = new Slingshot(stateMachine);
             //The size might be slightly smaller than intended but!
             //For reference, the sprites have been scaled up by 16 from original (spriteSizexspriteSize -> 512x512)
             //and I have set their scale 1/4th the original so it still fits on screen

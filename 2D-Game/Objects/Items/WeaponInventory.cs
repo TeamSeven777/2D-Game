@@ -32,18 +32,6 @@ namespace _2D_Game
         {
             Weapons = new();
             currentIndex = 0;
-            if (Weapons.Count <= 0)
-            {
-                Weapons.Add(Tool.Slingshot, InitialAmmo);
-                Weapons.Add(Tool.Boomerang, int.MaxValue);
-                Weapons.Add(Tool.Dynamite, 0);
-            }
-            if (SelectedWeapon.Count <= 0)
-            {
-                SelectedWeapon.Add(new Slingshot());
-                SelectedWeapon.Add(new Boomerang());
-                SelectedWeapon.Add(new Dynamite());
-            }
             myGame = game;
         }
 
@@ -104,7 +92,10 @@ namespace _2D_Game
         {
             return SelectedWeapon[currentIndex];
         }
-
+        public bool HasKey(Tool tool)
+        {
+            return Weapons.ContainsKey(tool);
+        }
         public List<Tool> GetKeys()
         {
             List<Tool> keys = new List<Tool>();

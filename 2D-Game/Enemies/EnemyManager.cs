@@ -113,6 +113,9 @@ namespace _2D_Game
             return enemies[currentIndex];
         }
 
+        /// <summary>
+        /// (DEBUG) Toggles the AI for the room the player is in
+        /// </summary>
         public void ToggleAI()
         {
             if (ToggleCooldownTimer > 0) return;

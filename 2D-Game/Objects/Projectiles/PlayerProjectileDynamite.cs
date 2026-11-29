@@ -14,26 +14,28 @@ namespace _2D_Game
     {
         public Vector2 Position { get; set; }
         public IHitbox Hitbox { get; set; }
-        private int explosionWidth = 90;
-        private int explosionHeight = 60;
+        private int explosionWidth = 150;
+        private int explosionHeight = 150;
         public Vector2 TravelingDirection { get; set; }
         public Vector2 TravelDestination { get; set; }
         public ISprite ProjectileSprite { get; set; }
+        public int Damage { get; set; }
         public float DespawnTimer { get; set; }
         public ICollisionHandler CollisionHandler { get; set; }
         private const float ExplodeTime = 100;
 
         public PlayerProjectileDynamite(Vector2 position, Vector2 travelingDirection, ISprite sprite)
         {
+            Damage = 1;
             this.Position = position;
-            this.TravelingDirection = travelingDirection;
-            TravelDestination = position + travelingDirection * 9;
+            Position.Round();
+            TravelingDirection = travelingDirection;
+            TravelDestination = position + TravelingDirection * 11;
             this.ProjectileSprite = sprite;
             this.CollisionHandler = new ProjectileCollisionHandler(this);
             DespawnTimer = 150;
             WeaponInventory.Instance.ChangeAmmo(Tool.Dynamite,-1);
         }
-
         public void Update(GameTime gt)
         {
             if (Position != TravelDestination)

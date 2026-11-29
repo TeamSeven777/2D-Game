@@ -14,6 +14,7 @@ namespace _2D_Game
         private float speed = 1.5f;
         private float range = 100f;
         private int direction = 1;
+        public bool isFlying { get; set; }
 
         //Hitbox
         public IHitbox Hitbox { get; set; }
@@ -51,7 +52,7 @@ namespace _2D_Game
             this.startPosition = startPosition;
             Position = startPosition;
             Health = 5;
-
+            isFlying = false;
             attackFirstFrame = attackSprite.Animation.Frames.Peek();
             attackDuration = attackSprite.Animation.Frames.Count * attackSprite.Animation.FrameRate.TotalSeconds;
             ActionDelay = null;

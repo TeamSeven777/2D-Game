@@ -57,26 +57,6 @@ namespace _2D_Game
 
         public void Add(IProjectile projectile)
         {
-            Vector2 TravelingDirection;
-                            switch (playerRef.stateMachine.direction)
-                            {
-                                case (Direction.Down):
-                                    TravelingDirection = new Vector2(0, -10);
-                                    break;
-                                case (Direction.Left):
-                                    TravelingDirection = new Vector2(-10,0);   
-                                    break;
-                                case (Direction.Right):
-                                    TravelingDirection = new Vector2(10,0);
-                                    break;
-                                case (Direction.Up):
-                                    TravelingDirection = new Vector2(0, 10);
-                                    break;
-                                default:
-                                    TravelingDirection = new Vector2(0, 0);
-                                    break;
-                            }
-            projectile.TravelingDirection = TravelingDirection;
             ActiveProjectiles.Add((IHitboxOwner)projectile);
             Cooldown = 10;
         }
