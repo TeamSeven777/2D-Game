@@ -75,8 +75,8 @@ namespace _2D_Game
                 if (inventory.items != null && i < inventory.items.Count)
                 {
                     var kvp = inventory.items.ElementAt(i);
-                    IItem item = kvp.Key;
-                    int quantity = kvp.Value;
+                    IItem item = kvp.Value.Item;
+                    int quantity = kvp.Value.Amount;
 
                     if (item != null && item.Icon != null)
                     {

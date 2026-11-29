@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using System.Linq;
 using _2D_Class;
@@ -10,33 +11,43 @@ namespace _2D_Game
 {
     public class ItemInventory
     {
-       public Dictionary<IItem, int> items = new Dictionary<IItem, int>();
+        // Dictionary uses item name as the key, stores the item object + its amount
+        public Dictionary<string, (IItem Item, int Amount)> items = new();
+
         private Room roomRef;
         private int selectedIndex = 0;
         private int totalSlots = 7;
         private double cooldownTimer = 0;
+
         private const double CooldownDuration = 0.2;
 
         public static ItemInventory instance = new ItemInventory();
         public static UseItemAnywhere useItemAnywhere = new UseItemAnywhere();
+
         public static ItemInventory Instance
-        { get { return instance; } }
+        {
+            get { return instance; }
+        }
 
         public void Update(GameTime gameTime, Room room)
         {
             roomRef = room;
+
             if (cooldownTimer > 0)
             {
                 cooldownTimer -= gameTime.ElapsedGameTime.TotalSeconds;
             }
         }
-        
-        public void ItemUse() { 
+
+        public void ItemUse()
+        {
             useItemAnywhere.ItemUseHandling();
         }
+
         public void Next()
         {
             if (cooldownTimer > 0) return;
+
             selectedIndex = (selectedIndex + 1) % totalSlots;
             cooldownTimer = CooldownDuration;
         }
@@ -44,118 +55,96 @@ namespace _2D_Game
         public void Previous()
         {
             if (cooldownTimer > 0) return;
+
             selectedIndex = (selectedIndex - 1 + totalSlots) % totalSlots;
             cooldownTimer = CooldownDuration;
         }
 
         public int GetSelectedIndex() => selectedIndex;
 
-        // Returns type of object that UI is highlighting in hotbar
+        // Returns the item currently highlighted in the hotbar
         public IItem GetSelectedItem()
         {
-            if (items != null && selectedIndex >= 0 && selectedIndex < items.Count)
+            if (selectedIndex >= 0 && selectedIndex < items.Count)
             {
-                return items.ElementAt(selectedIndex).Key;
+                return items.Values.ElementAt(selectedIndex).Item;
             }
+
             return null;
         }
 
-
-        // SpriteFactory for all items
         public void LoadContent(ContentManager content, Room room)
         {
             roomRef = room;
-            // Add any items to base inventory here if desired
-            items = new Dictionary<IItem, int>();
+            items = new Dictionary<string, (IItem Item, int Amount)>();
         }
 
-
+        // Adds an item or increases existing amount
         public void Add(IItem item, int amount)
         {
-            //Big nono!
-            IItem toAddTo = null;
-            foreach (KeyValuePair<IItem, int> x in items)
+            if (item == null || amount <= 0)
+                return;
+
+            if (items.TryGetValue(item.Name, out var existing))
             {
-                if(x.Key.Name == item.Name)
-                {
-                    toAddTo = x.Key;
-                }
-            }
-            if (toAddTo != null)
-            {
-                items[toAddTo] += amount;
+                items[item.Name] = (existing.Item, existing.Amount + amount);
             }
             else
             {
-                items.Add(item, amount);
+                items.Add(item.Name, (item, amount));
             }
         }
 
+        // Removes an item completely
         public void Remove(string item)
         {
-            IItem toRemove = null;
-            foreach (KeyValuePair<IItem, int> x in items)
-            {
-                if (x.Key.Name == item)
-                {
-                    toRemove = x.Key;
-                }
-            }
-            if (items.ContainsKey(toRemove))
-            {
-                items.Remove(toRemove);
-            }
-
+            items.Remove(item);
         }
 
+        // Changes the amount, removes if amount reaches zero
         public void ChangeValue(string item, int amount)
         {
-            IItem thing = null;
-            foreach (KeyValuePair<IItem, int> x in items)
+            if (items.TryGetValue(item, out var existing))
             {
-                if (x.Key.Name == item)
+                int newAmount = existing.Amount + amount;
+
+                if (newAmount > 0)
                 {
-                    thing = x.Key;
+                    items[item] = (existing.Item, newAmount);
                 }
-            }
-            if (items.ContainsKey(thing))
-            {
-                if ((items[thing] + amount) > 0)
-                    items[thing] += amount;
                 else
-                    items.Remove(thing);
+                {
+                    items.Remove(item);
+                }
             }
         }
 
         public int GetItemCount(string item)
         {
-            foreach(KeyValuePair<IItem,int> x in items)
-            {
-                if (x.Key.Name.Equals(item))
-                {
-                    return x.Value;
-                }
-            }
-            return 0;
+            return items.TryGetValue(item, out var existing)
+                ? existing.Amount
+                : 0;
         }
-        
 
         public List<IItem> GetKeys()
         {
-            List<IItem> keys = new List<IItem>();
-            foreach(IItem x in items.Keys)
-            {
-                keys.Add(x);
-            }
+            return items.Values.Select(x => x.Item).ToList();
+        }
 
-            return keys;
+        public int GetItemAmount(IItem item)
+        {
+            if (item == null)
+                return 0;
+
+            return GetItemCount(item.Name);
         }
 
         public void RemoveFromWorld(WorldItem worldItem)
         {
-            if(roomRef != null)
+            if (roomRef != null)
+            {
                 roomRef.Items.Remove(worldItem);
+            }
         }
-
     }
 }
