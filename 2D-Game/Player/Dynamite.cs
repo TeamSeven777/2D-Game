@@ -12,7 +12,7 @@ namespace _2D_Game
     internal class Dynamite : IRangedTool
     {
         public Direction direction { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        PlayerStateMachine playerInfo;
+        public PlayerStateMachine playerInfo;
 
         public Dynamite(PlayerStateMachine player)
         {

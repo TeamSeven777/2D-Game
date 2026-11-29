@@ -12,7 +12,7 @@ namespace _2D_Game
     public class Boomerang : IRangedTool
     {
         public Direction direction { get; set; }
-        PlayerStateMachine playerInfo;
+        public PlayerStateMachine playerInfo;
 
         public Boomerang(PlayerStateMachine player) 
         {

@@ -24,14 +24,14 @@ namespace _2D_Game
         {
             myAudioMananger = audioManager;
             _soundEffects = new Dictionary<SoundName, SoundEffect>();
-            _soundEffects.Add(SoundName.StickSwing, content.Load<SoundEffect>("SFX/stickswing"));
+            _soundEffects.Add(SoundName.StickSwing, content.Load<SoundEffect>("SFX/stickswing2"));
             _soundEffects.Add(SoundName.MosquitoProjectile, content.Load<SoundEffect>("SFX/gunshottttt"));
             _soundEffects.Add(SoundName.SpiderProjectile, content.Load<SoundEffect>("SFX/gunshot-meme"));
             _soundEffects.Add(SoundName.Boomerang, content.Load<SoundEffect>("SFX/boomerang"));
             _soundEffects.Add(SoundName.GhostWail, content.Load<SoundEffect>("SFX/ghostAttack"));
             _soundEffects.Add(SoundName.Explosion, content.Load<SoundEffect>("SFX/explosion"));
             _soundEffects.Add(SoundName.MosquitoBuzz, content.Load<SoundEffect>("SFX/mosquito1"));
-            _soundEffects.Add(SoundName.Pickup, content.Load<SoundEffect>("SFX/Pickup"));
+            _soundEffects.Add(SoundName.Pickup, content.Load<SoundEffect>("SFX/Pickup2"));
             _soundEffects.Add(SoundName.PlayerDamage, content.Load<SoundEffect>("SFX/playerDamage"));
             _soundEffects.Add(SoundName.Punch, content.Load<SoundEffect>("SFX/punch"));
             _soundEffects.Add(SoundName.Dialogue, content.Load<SoundEffect>("SFX/speak"));

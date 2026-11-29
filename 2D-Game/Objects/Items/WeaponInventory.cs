@@ -11,7 +11,7 @@ namespace _2D_Game
     {
         //Weapon, then Ammo
         private Dictionary<Tool, int> Weapons = new();
-        private readonly List<IRangedTool> SelectedWeapon = new();
+        private List<IRangedTool> SelectedWeapon = new();
         private int currentIndex;
         private const int InitialAmmo = 5;
         public bool UnlimitedAmmo = false;
@@ -31,6 +31,7 @@ namespace _2D_Game
         public void Initialize(Game1 game)
         {
             Weapons = new();
+            SelectedWeapon = new();
             currentIndex = 0;
             myGame = game;
         }
