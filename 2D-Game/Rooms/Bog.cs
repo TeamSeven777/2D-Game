@@ -83,7 +83,7 @@ namespace _2D_Game
             {
                 CheckBogExits();
                 //restart player sequence if they take a wrong turn.
-                if (sequenceCount > 0 && sequenceCount < CorrectSequence.Count && PlayerSequence[sequenceCount - 1] != CorrectSequence[sequenceCount - 1])
+                if ((sequenceCount > 0 && sequenceCount < CorrectSequence.Count && PlayerSequence[sequenceCount - 1] != CorrectSequence[sequenceCount - 1]) || PlayerSequence.Count > CorrectSequence.Count)
                 {
                     PlayerSequence = new List<Direction>();
                     IncorrectCount++;
