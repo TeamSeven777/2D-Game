@@ -9,19 +9,19 @@ namespace _2D_Game
 {
     public class ToggleAICommand: ICommand
     {
-        private Game1 myGame;
+        private RoomManager roomManager;
 
-        public ToggleAICommand(Game1 game)
+        public ToggleAICommand(RoomManager rooms)
         {
-            myGame = game;
+            roomManager = rooms;
         }
 
         public void Execute()
         {
-            if(!myGame.roomManager.CurrentRoom.ToggleAI)
-                myGame.roomManager.CurrentRoom.ToggleAI = true;
+            if(!roomManager.CurrentRoom.ToggleAI)
+                roomManager.CurrentRoom.ToggleAI = true;
             else
-                myGame.roomManager.CurrentRoom.ToggleAI = false;
+                roomManager.CurrentRoom.ToggleAI = false;
         }
 
     }

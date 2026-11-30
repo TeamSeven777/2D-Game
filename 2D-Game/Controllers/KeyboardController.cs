@@ -27,19 +27,15 @@ namespace _2D_Game
                 RegisterCommand(Keys.Down, new DownCommand(myGame));
                //RegisterCommand(Keys.Q, new QuitCommand(myGame));
                 //RegisterCommand(Keys.R, new ResetCommand(myGame));
-                RegisterCommand(Keys.E, new DamageCommand(myGame));
-                RegisterCommand(Keys.T, new PreviousBlockCommand(myGame));
                 RegisterCommand(Keys.Y, new SwapRangedWeaponCommand(myGame));
                 RegisterCommand(Keys.U, new PreviousItemCommand(myGame));
                 RegisterCommand(Keys.I, new NextItemCommand(myGame));
-                RegisterCommand(Keys.O, new PreviousCharacterCommand(myGame));
-                RegisterCommand(Keys.P, new NextCharacterCommand(myGame));
                 RegisterCommand(Keys.Z, new AttackCommand(myGame));
                 RegisterCommand(Keys.D1, new UseAxeCommand(myGame));
                 RegisterCommand(Keys.D2, new UseRangedWeaponCommand(myGame));
                 RegisterCommand(Keys.D3, new UnEquipCommand(myGame));
                 RegisterCommand(Keys.H, new HitboxModeCommand(myGame));
-                RegisterCommand(Keys.K, new ToggleAICommand(myGame));
+                RegisterCommand(Keys.K, new ToggleAICommand(myGame.roomManager));
                 RegisterCommand(Keys.OemPeriod, new UnlimitedAmmoCommand(myGame));
                 RegisterCommand(Keys.Escape, new PauseMenuCommand(myGame));
                 RegisterCommand(Keys.Space, new InteractCommand(myGame));
@@ -50,7 +46,6 @@ namespace _2D_Game
             else if (controllerMode == ControllerMode.EndMode)
             {
                 RegisterCommand(Keys.Q, new QuitCommand(myGame));
-                RegisterCommand(Keys.R, new ResetCommand(myGame));
             }
             else if (controllerMode == ControllerMode.StartMode)
             {
@@ -71,7 +66,6 @@ namespace _2D_Game
                 RegisterCommand(Keys.OemMinus, new DecreaseSongVolumeCommand(myGame));
                 RegisterCommand(Keys.OemPlus, new IncreaseSongVolumeCommand(myGame));
                 RegisterCommand(Keys.Q, new QuitCommand(myGame));
-                RegisterCommand(Keys.R, new ResetCommand(myGame));
             }
         }
         public void RegisterCommand(Keys key, ICommand command)

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace _2D_Game
 {
-    public interface IPlayerState
+    public interface IPlayerActions
 {
         public ISprite PlayerSprite { get; set; }
        // float GetStateTime();//TODO use to define looping, single-time, and no animation time

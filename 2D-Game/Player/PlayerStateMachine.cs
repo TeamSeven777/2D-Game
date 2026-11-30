@@ -13,7 +13,7 @@ namespace _2D_Game
 
         //Here for other animations of the player
         //private enum 
-        public IPlayerState CurrPlayerState { get; private set; }
+        public IPlayerActions CurrPlayerState { get; private set; }
         private DefaultPlayer Player;
         public Vector2 Position { get; private set; }
 

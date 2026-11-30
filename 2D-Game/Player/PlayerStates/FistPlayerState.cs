@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace _2D_Game
 {
-    public class FistPlayerState : IPlayerState
+    public class FistPlayerState : IPlayerActions
     {
         public ISprite PlayerSprite { get; set; }
         private PlayerStateMachine stateMachine;
