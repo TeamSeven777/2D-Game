@@ -72,7 +72,7 @@ namespace _2D_Game
                 }
 
                 // Draw items from inventory dictionary
-                if (inventory.items != null && i < inventory.items.Count)
+                if (inventory.items != null && i < inventory.items.Count) // method vv
                 {
                     var kvp = inventory.items.ElementAt(i);
                     IItem item = kvp.Value.Item;

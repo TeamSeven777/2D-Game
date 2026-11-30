@@ -46,6 +46,7 @@ namespace _2D_Game
             else if (controllerMode == ControllerMode.EndMode)
             {
                 RegisterCommand(Keys.Q, new QuitCommand(myGame));
+                RegisterCommand(Keys.R, new ResetCommand(myGame));
             }
             else if (controllerMode == ControllerMode.StartMode)
             {
@@ -66,6 +67,7 @@ namespace _2D_Game
                 RegisterCommand(Keys.OemMinus, new DecreaseSongVolumeCommand(myGame));
                 RegisterCommand(Keys.OemPlus, new IncreaseSongVolumeCommand(myGame));
                 RegisterCommand(Keys.Q, new QuitCommand(myGame));
+                RegisterCommand(Keys.R, new ResetCommand(myGame));
             }
         }
         public void RegisterCommand(Keys key, ICommand command)

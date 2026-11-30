@@ -29,7 +29,7 @@ namespace _2D_Game
             if (gameTime > previousGameTime)
             {
                 myGame.player.UseTool(Tool.Interact);
-                ItemInventory.Instance.ItemUse();
+               // ItemInventory.Instance.ItemUse();
             }
 
             previousGameTime = gameTime + TimeSpan.FromMilliseconds(100);

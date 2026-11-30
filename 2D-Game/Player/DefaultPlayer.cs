@@ -67,7 +67,7 @@ namespace _2D_Game
         /// Checks player's current states and updates logic based on user input
         /// </summary>
         /// <param name="gt"></param>
-        public void Update(GameTime gt)
+        public void Update(GameTime gt)//playerupdater?
         {
             gameTime = gt;
             if (!playerDead)
@@ -125,6 +125,7 @@ namespace _2D_Game
         public void MoveLeft()
         {
             stateMachine.ChangeDirection(Direction.Left);
+            //move to state machine?
             if (stateMachine.CanMove && !DisabledDirections.Contains(Direction.Left) && !MovingDirections.Contains(Direction.Left))
             {                
                 MovingDirections.Add(Direction.Left);

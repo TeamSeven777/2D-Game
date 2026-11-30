@@ -14,7 +14,7 @@ namespace _2D_Game
         /// <summary>
         /// Hitboxes that move
         /// </summary>
-        private Dictionary<IHitboxOwner, IHitbox>  dynamicHitboxes;
+        private Dictionary<IHitboxOwner, IHitbox>  dynamicHitboxes;//list of ihitbox?
         /// <summary>
         /// Hitboxes that don't move
         /// </summary>

@@ -35,7 +35,6 @@ namespace _2D_Game
             toggleCooldown.Update(gt);
             boxes = RoomCollisionHandler.Instance.GetHitboxes();
             rects = RoomCollisionHandler.Instance.GetRectangles();
-
         }
         //Draw each hitbox in the game for better debugging
         public void DrawHitboxes(SpriteBatch spriteBatch) {

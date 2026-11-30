@@ -15,6 +15,7 @@ namespace _2D_Game
         public Direction direction { get; set; }
         public ICollisionHandler CollisionHandler { get; set; }
         public bool hasInteracted { get; set; }
+        private bool itemUsed = false;
         private Vector2 playerOffset;
         private int offsetValueX = 20;
         private int offsetValueHY = 32;
@@ -66,6 +67,11 @@ namespace _2D_Game
             {
                 RoomCollisionHandler.Instance.Add(this, true);
                 RoomCollisionHandler.Instance.HandleCollision();
+                if (!hasInteracted && !itemUsed)
+                {
+                    itemUsed = true;
+                    ItemInventory.Instance.ItemUse();
+                }
             }
         }
         public void Draw(SpriteBatch spriteBatch, Vector2 position) { }

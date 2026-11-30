@@ -154,6 +154,32 @@
 /processorParam:Version=3.8.5.0
 /build:Images/gameBackground.png
 
+#begin Images/joe.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/joe.jpg
+
+#begin Images/joe(bd).png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/joe(bd).png
+
 #begin Images/Key.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -245,6 +271,13 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.0
 /build:Music/Billie Jean.mp3
+
+#begin Music/birthday.wav
+/importer:WavImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.0
+/build:Music/birthday.wav
 
 #begin Music/cozyFire.wav
 /importer:WavImporter
