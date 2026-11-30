@@ -3,27 +3,20 @@
   <!-- Room 0 (0, 2)  -->
   <Room RoomX="0" RoomY="2">
     <Obstacles>
-      <Entity Type="Block" X="150" Y="0" />
       <Entity Type="Firepit" X="500" Y="550" />
       <Entity Type="Tree1" X="10" Y="10" />
 	  <Entity Type="Tree1" X="935" Y="200" />
       <Entity Type="Tree2" X="700" Y="50" />
-      <Entity Type="Bush" X="300" Y="10" />
-      <Entity Type="Hurt_Block" X="60" Y="600" />
 	  <Entity Type="Boundary" X="980" Y="0" XSize="20" YSize="1000"/>
 	  <Entity Type="Boundary" X="100" Y="0" XSize="20" YSize="1000"/>
 		<Entity Type="Tree1" X="1050" Y="20" />
     </Obstacles>
-    <Enemies>
-      <Entity Type="Ghost" X="200" Y="200" />
-      <Entity Type="Mosquito" X="300" Y="100" />
-      <Entity Type="Spider" X="200" Y="100" />
-    </Enemies>
+    <Enemies></Enemies>
     <NPCs>
       <Entity Type="Ethan" X="300" Y="200" DialogueIndex="0" />
       <Entity Type="Lydia" X="600" Y="200" DialogueIndex="0"/>
-      <Entity Type="Lily" X="250" Y="300" DialogueIndex="0"/>
-      <Entity Type="Joe" X="650" Y="300" DialogueIndex="0"/>
+      <Entity Type="Joe" X="250" Y="300" DialogueIndex="0"/>
+      <Entity Type="Lily" X="650" Y="300" DialogueIndex="0"/>
     </NPCs>
     <Items>
       <Entity Type="Log" X="850" Y="600" />
@@ -33,10 +26,9 @@
 	  <Entity Type="Log" X="810" Y="600" />
 	  <Entity Type="Log" X="800" Y="600" />
 	  <Entity Type="Log" X="790" Y="600" />
-      <Entity Type="Explosive" X="450" Y="300" />
-      <Entity Type="Key" X="300" Y="250" />
-      <Entity Type="Pebble" X="450" Y="200" />
-      <Entity Type="SpeedShoes" X="550" Y="200" />
+		<Entity Type="Pebble" X="850" Y="550" />
+		<Entity Type="Pebble" X="275" Y="175" />
+		<Entity Type="Pebble" X="550" Y="150" />
     </Items>
   </Room>
 
@@ -45,7 +37,6 @@
     <Obstacles>
       <Entity Type="Block" X="50" Y="50" />
       <Entity Type="Block" X="75" Y="50" />
-	  <Entity Type="Hurt_Block" X="100" Y="100" />
       <Entity Type="Tree1" X="300" Y="300" />
       <Entity Type="Tree2" X="600" Y="100" />
     </Obstacles>
@@ -85,6 +76,7 @@
     <NPCs />
     <Items>
       <Entity Type="Log" X="150" Y="400" />
+	  <Entity Type="SpeedShoes" X="170" Y="500" />
     </Items>
   </Room>
 
@@ -118,6 +110,9 @@
 		<NPCs>
 			<Entity Type="Sign" X="650" Y="200" DialogueIndex="1" />
 		</NPCs>
+		<Items>
+			<Entity Type="Explosive" X="750" Y="300" />
+		</Items>
 		<Obstacles>
 			<Entity Type ="Tree1" X="800" Y="225"/>
 			<Entity Type ="Tree2" X="50" Y="675"/>

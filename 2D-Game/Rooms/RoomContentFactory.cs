@@ -199,13 +199,13 @@ namespace _2D_Game
                 AnimatedSprite lydia = new(lydiaIdle, teamSheet) { Scale = new Vector2(0.95f) };
                 return new NPC(lydia, position, () => DialogueFactory.Instance.CreateLydiaDialogue(dialogueIndex));
             }
-            else if (type.Equals("Joe", StringComparison.OrdinalIgnoreCase))
+            else if (type.Equals("Lily", StringComparison.OrdinalIgnoreCase))
             {
                 Animation lilyIdle = new(teamSheet, TimeSpan.FromMilliseconds(100), new Vector2(128, 128), new Vector2(0, 256), teamSheet.Width);
                 AnimatedSprite lily = new(lilyIdle, teamSheet) { Scale = new Vector2(0.95f) };
                 return new NPC(lily, position, () => DialogueFactory.Instance.CreateLilyDialogue());
             }
-            else if (type.Equals("Lily", StringComparison.OrdinalIgnoreCase))
+            else if (type.Equals("Joe", StringComparison.OrdinalIgnoreCase))
             {
                 Animation joeIdle = new(teamSheet, TimeSpan.FromMilliseconds(100), new Vector2(128, 128), new Vector2(0, 384), teamSheet.Width);
                 AnimatedSprite joe = new(joeIdle, teamSheet) { Scale = new Vector2(0.95f) };
