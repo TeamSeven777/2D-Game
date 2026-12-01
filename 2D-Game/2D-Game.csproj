@@ -18,6 +18,11 @@
     <Content Include="bin\Debug\net9.0\Content\all_rooms.xml" />
   </ItemGroup>
   <ItemGroup>
+  <None Update="Dialogue\TextFiles\**\*.txt">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Icon.ico">
       <LogicalName>Icon.ico</LogicalName>
     </EmbeddedResource>

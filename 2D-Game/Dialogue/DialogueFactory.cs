@@ -1,12 +1,8 @@
-﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
+﻿using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Intrinsics.X86;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _2D_Game
 {
@@ -30,12 +26,8 @@ namespace _2D_Game
         //idle animations
         public IDialogue CreateBlockDialogue()
         {
-            IDialogue Dialogue;
-            Queue<string> dialogueList = new Queue<string>();
-            dialogueList.Enqueue("Hi!");
-            dialogueList.Enqueue("I'm a block.");
-            Dialogue = new Dialogue(dialogueList, mainFont);
-            return Dialogue;
+            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Block.txt");
+            return new Dialogue(dialogueList, mainFont);
         }
         //NPC dialogues
         public IDialogue CreateEthanDialogue(int dialogueIndex) 
@@ -44,14 +36,11 @@ namespace _2D_Game
             Queue<string> dialogueList = new Queue<string>();
             if (dialogueIndex == 0)
             {
-                dialogueList.Enqueue("Congratulations! Now you get to sit through 20 lines of dialogue!");
-                for (int i = 1; i < 21; i++) dialogueList.Enqueue("Waste of time line " + i + ".");
-                dialogueList.Enqueue("Alright goodbye now!");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Ethan0.txt");
             }         
             else if(dialogueIndex == 1)
             {
-                dialogueList.Enqueue("You look like you like to fish.");
-                dialogueList.Enqueue("It's dangerous to go alone. Take this.");      
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Ethan1.txt");
                 return new Dialogue(dialogueList, mainFont, "FishingRod");
             }
             else 
@@ -59,44 +48,30 @@ namespace _2D_Game
                 dialogueList.Enqueue("blue is down.");
             }
 
-
             Dialogue = new Dialogue(dialogueList, mainFont);
             return Dialogue;
         }
         public IDialogue CreateJoeDialogue()
         {
-            IDialogue Dialogue;
-            Queue<string> dialogueList = new Queue<string>();
-            dialogueList.Enqueue("Ey what up dawg, finish the quest and stuff type");
-            Dialogue = new Dialogue(dialogueList, mainFont);
-            return Dialogue;
+            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Joe0.txt");
+            return new Dialogue(dialogueList, mainFont);
         }
         public IDialogue CreateLilyDialogue()
         {
-            IDialogue Dialogue;
-            Queue<string> dialogueList = new Queue<string>();
-            dialogueList.Enqueue("Something..");
-            dialogueList.Enqueue("Something...");
-            dialogueList.Enqueue("Code quality");
-            dialogueList.Enqueue("two is up.");
-            Dialogue = new Dialogue(dialogueList, mainFont);
-            return Dialogue;
+            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lily0.txt");
+            return new Dialogue(dialogueList, mainFont);
         }
         public IDialogue CreateLydiaDialogue(int dialogueIndex)
         {
             Queue<string> dialogueList = new Queue<string>();
             if (dialogueIndex == 0)
             {
-                dialogueList.Enqueue("Welcome to the log game!");
-                dialogueList.Enqueue("Ya know? The game where you hunt down logs.");
-                dialogueList.Enqueue("This fire isn't gonna make itself, you know.\nOf course, unless you use the dev shortcut.");
-                dialogueList.Enqueue("Better get going.");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lydia0.txt");
                 return new Dialogue(dialogueList, mainFont);
             }
             else
             {
-                dialogueList.Enqueue("Here, have a hotdog.");
-                dialogueList.Enqueue("you is right.");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lydia1.txt");
                 return new Dialogue(dialogueList, mainFont, "Hotdog");
             }
         }
@@ -129,18 +104,15 @@ namespace _2D_Game
             }
             else if (dialogueIndex == 1) 
             {
-                dialogueList.Enqueue("Here lies an explorer who got a head of themself.");
-                dialogueList.Enqueue("(decapitated by ghost)");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone1.txt");
             }
             else if (dialogueIndex == 2)
             {
-                dialogueList.Enqueue("Here lies the corpse of a mutilated camper.");
-                dialogueList.Enqueue("(killed by mosquito)");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone2.txt");
             }
             else if (dialogueIndex == 3)
             {
-                dialogueList.Enqueue("Here lies the shell of a being.");
-                dialogueList.Enqueue("(killed by spiders)");
+                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone3.txt");
             }
             Dialogue = new Dialogue(dialogueList, mainFont);
             return Dialogue;
@@ -156,5 +128,22 @@ namespace _2D_Game
             Dialogue = new Dialogue(dialogueList, mainFont);
             return Dialogue;
         }
+
+        // Parser method for txt files
+        public Queue<string> ParseTxtDialogue(string relativePath)
+        { 
+            Queue<string> dialogueList = new Queue<string>();
+
+            // Combines the base folder of executable w/ relative path
+            string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
+
+            // Parse, enqueue each line
+            foreach (string line in File.ReadLines(fullPath))
+            {
+                dialogueList.Enqueue(line);
+            }
+            return dialogueList;
+        }
+        
     }
 }
