@@ -89,7 +89,7 @@ namespace _2D_Game
             Vector2 startRoomOrigin = new Vector2(0, worldHeight - roomHeight);
 
             background = Content.Load<Texture2D>("Images/FullMap2");
-            startScreen = Content.Load<Texture2D>("Images/startScreen");
+            startScreen = Content.Load<Texture2D>("Images/FourestSevenTitleCard-crop");
             endScreen = Content.Load<Texture2D>("Images/endScreen");
             hudFont = Content.Load<SpriteFont>("Fonts/pixelFont");
             CurTime = new Stopwatch(hudFont);
