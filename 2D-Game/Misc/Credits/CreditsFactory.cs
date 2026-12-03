@@ -20,7 +20,7 @@ namespace _2D_Game
 
         public void LoadCreditComponents(ContentManager content)
         {
-            TextFont = content.Load<SpriteFont>("Fonts/pixelFont");
+            TextFont = content.Load<SpriteFont>("Fonts/creditFont");
         }
 
   
@@ -40,8 +40,8 @@ namespace _2D_Game
             }
             return creditsList;
         }
-        public List<string> CreateCreditsText() { 
-            return ParseTxtCredits(@"Misc\Credits\credits_text.txt");
+        public List<string> CreateCreditsText() {
+             return ParseTxtCredits(@"NPCs\Dialogue\TextFiles\credits_text.txt");
         }
     }
 }

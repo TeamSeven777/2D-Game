@@ -100,7 +100,8 @@ namespace _2D_Game
             ProjectileSpriteFactory.Instance.LoadTextures(Content);
             ObstacleSpriteFactory.Instance.LoadTextures(Content);
             DialogueFactory.Instance.LoadFonts(Content);
-            
+            GameCredits = new Credits(this, Content);
+
 
             player = new DefaultPlayer(startRoomOrigin + middleOfScreen);
             _statusDisplay = new StatusDisplay(this, hudFont);
@@ -146,8 +147,6 @@ namespace _2D_Game
             // Load dungeon rooms and pass viewport dimensions
             roomManager = new RoomManager(roomInitializer.LoadDungeon("Content/all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
             Playlist.Instance.ChangeSong(SongName.TitleTheme, true);
-
-            GameCredits = new Credits(this, Content);
         }
 
         protected override void Update(GameTime gameTime)

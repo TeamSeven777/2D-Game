@@ -20,10 +20,29 @@ namespace _2D_Game
         }
         public void DrawStartOrEnd(GameTime gameTime, SpriteBatch _spriteBatch)
         {
-                _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
+            if(!myGame.GameCredits.CreditsDone && myGame.GameCredits.CreditsActive) {
+                _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: myGame.Camera.Transform);
+                _spriteBatch.Draw(myGame.background, new Rectangle(0, 0, myGame.worldWidth, myGame.worldHeight), Color.White);
+                myGame.roomManager.Draw(_spriteBatch);
+                foreach (IObstacle bound in myGame.boundaries) bound.Draw(_spriteBatch);
+                myGame.player.Draw(_spriteBatch);
+                _spriteBatch.End();
+
+                _spriteBatch.Begin(samplerState: SamplerState.PointClamp); // no transform
+                myGame.CurTime.Draw(_spriteBatch);
+                _spriteBatch.End();
+            }
+            _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
             //Texture2D screen = myGame.StateManager.CurrentState == GameState.Start ? myGame.startScreen : myGame.endScreen;
             if (myGame.StateManager.CurrentState == GameState.Start) _spriteBatch.Draw(myGame.startScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
-            else myGame.GameCredits.Draw(_spriteBatch);
+            else if (!myGame.GameCredits.CreditsDone)
+            {          
+                myGame.GameCredits.Draw(_spriteBatch);
+            }
+            else
+            {
+                _spriteBatch.Draw(myGame.endScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+            }
                 _spriteBatch.End();
         }
         public void DrawGame(GameTime gameTime, SpriteBatch _spriteBatch)

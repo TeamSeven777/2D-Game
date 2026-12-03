@@ -19,19 +19,21 @@ namespace _2D_Game
         private int roomHeight;
         private float currentScrollDistance = 0;
         private float maxScrollDistance;
-        private float scrollSpeed = 2f;
+        private float scrollSpeed = 1f;
         private List<string> creditsText; private SpriteFont creditFont;
         private float lineSpacing = 2f;
         private CreditsFactory creditsFactory = CreditsFactory.Instance;
         public bool CreditsActive { get; set; } = false;
+        public bool CreditsDone { get; set; } = false;
         public Credits(Game1 game1, ContentManager content)
         {
             myGame = game1;
             creditsFactory.LoadCreditComponents(content);
             creditsText = creditsFactory.CreateCreditsText();
             roomWidth = myGame.roomWidth; roomHeight = myGame.roomHeight;
-            CreditsStartPos = TopLeft + new Vector2(0, roomHeight);
-            maxScrollDistance = (creditsFactory.TextFont.MeasureString(creditsText[0]).Y+lineSpacing) *creditsText.Count + roomHeight;
+            CreditsStartPos = TopLeft + new Vector2(roomWidth/2, roomHeight);
+            creditFont = creditsFactory.TextFont;
+            maxScrollDistance = (creditFont.MeasureString(creditsText[0]).Y+lineSpacing) *creditsText.Count + roomHeight;
         }
         //TODO read each line into index of list
         //Credits handling will draw the entire list together,
@@ -40,7 +42,8 @@ namespace _2D_Game
         public void Update(GameTime gameTime)
         {
             TopLeft = myGame.Camera.Position;
-            if (currentScrollDistance < maxScrollDistance) currentScrollDistance += scrollSpeed; 
+            if (currentScrollDistance < maxScrollDistance) currentScrollDistance += scrollSpeed;
+            else CreditsDone = true;
         }
         public void Draw(SpriteBatch spriteBatch)
         {
