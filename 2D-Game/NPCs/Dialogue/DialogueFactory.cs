@@ -26,7 +26,7 @@ namespace _2D_Game
         //idle animations
         public IDialogue CreateBlockDialogue()
         {
-            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Block.txt");
+            Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Block.txt");
             return new Dialogue(dialogueList, mainFont);
         }
         //NPC dialogues
@@ -36,11 +36,11 @@ namespace _2D_Game
             Queue<string> dialogueList = new Queue<string>();
             if (dialogueIndex == 0)
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Ethan0.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Ethan0.txt");
             }         
             else if(dialogueIndex == 1)
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Ethan1.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Ethan1.txt");
                 return new Dialogue(dialogueList, mainFont, "FishingRod");
             }
             else 
@@ -53,12 +53,12 @@ namespace _2D_Game
         }
         public IDialogue CreateJoeDialogue()
         {
-            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Joe0.txt");
+            Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Joe0.txt");
             return new Dialogue(dialogueList, mainFont);
         }
         public IDialogue CreateLilyDialogue()
         {
-            Queue<string> dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lily0.txt");
+            Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Lily0.txt");
             return new Dialogue(dialogueList, mainFont);
         }
         public IDialogue CreateLydiaDialogue(int dialogueIndex)
@@ -66,12 +66,12 @@ namespace _2D_Game
             Queue<string> dialogueList = new Queue<string>();
             if (dialogueIndex == 0)
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lydia0.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Lydia0.txt");
                 return new Dialogue(dialogueList, mainFont);
             }
             else
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Lydia1.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Lydia1.txt");
                 return new Dialogue(dialogueList, mainFont, "Hotdog");
             }
         }
@@ -104,15 +104,15 @@ namespace _2D_Game
             }
             else if (dialogueIndex == 1) 
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone1.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Gravestone1.txt");
             }
             else if (dialogueIndex == 2)
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone2.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Gravestone2.txt");
             }
             else if (dialogueIndex == 3)
             {
-                dialogueList = ParseTxtDialogue(@"Dialogue\TextFiles\Gravestone3.txt");
+                dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\Gravestone3.txt");
             }
             Dialogue = new Dialogue(dialogueList, mainFont);
             return Dialogue;
