@@ -21,8 +21,9 @@ namespace _2D_Game
         public void DrawStartOrEnd(GameTime gameTime, SpriteBatch _spriteBatch)
         {
                 _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
-                Texture2D screen = myGame.StateManager.CurrentState == GameState.Start ? myGame.startScreen : myGame.endScreen;
-                _spriteBatch.Draw(screen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+            //Texture2D screen = myGame.StateManager.CurrentState == GameState.Start ? myGame.startScreen : myGame.endScreen;
+            if (myGame.StateManager.CurrentState == GameState.Start) _spriteBatch.Draw(myGame.startScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+            else myGame.GameCredits.Draw(_spriteBatch);
                 _spriteBatch.End();
         }
         public void DrawGame(GameTime gameTime, SpriteBatch _spriteBatch)

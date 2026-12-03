@@ -47,6 +47,7 @@ namespace _2D_Game
         public AudioManager GameAudioManager;
         public DeathHandler deathHandler;
         public GameStateManager StateManager { get; private set; }
+        public Credits GameCredits { get; private set;  }
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -137,7 +138,7 @@ namespace _2D_Game
           
 
             hitboxMode = new HitboxDisplayMode(this);
-
+            
             //bog loading - needs to be initialized after Player and Camera (constructor uses them)
             bog = new Bog(this);
             bog.LoadContent(Content);
@@ -146,6 +147,7 @@ namespace _2D_Game
             roomManager = new RoomManager(roomInitializer.LoadDungeon("Content/all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
             Playlist.Instance.ChangeSong(SongName.TitleTheme, true);
 
+            GameCredits = new Credits(this, Content);
         }
 
         protected override void Update(GameTime gameTime)
