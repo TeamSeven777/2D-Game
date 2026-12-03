@@ -11,10 +11,6 @@ namespace _2D_Game
 {
     public class Stopwatch
 {
-        /*
-         * This class provides implementation of one of those timers that you wind up.
-         * good for cooldowns.
-         */
         public double Time = 0.0;
         private double milliseconds = 0.0;
         private double seconds = 0.0;
@@ -24,7 +20,7 @@ namespace _2D_Game
         SpriteFont HudFont;
 
         /// <summary>
-        /// Creates a stopwatch
+        /// Creates a stopwatch that counts up from 0
         /// </summary>
         /// <param name="timeCount"></param>
         public Stopwatch(SpriteFont font) {
