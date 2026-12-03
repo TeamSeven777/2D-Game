@@ -1,7 +1,6 @@
 using _2D_Game;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Objects.Projectiles.EnemyProjectiles;
 using System;
 
 namespace _2D_Game

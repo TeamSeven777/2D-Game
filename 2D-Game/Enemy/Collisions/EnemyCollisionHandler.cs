@@ -1,6 +1,5 @@
 ﻿using _2D_Game;
 using Microsoft.Xna.Framework;
-using Objects.Projectiles.PlayerProjectiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;

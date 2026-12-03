@@ -1,6 +1,4 @@
 ﻿using _2D_Game;
-using Objects.Projectiles.EnemyProjectiles;
-using Objects.Projectiles.PlayerProjectiles;
 using System;
 using System.Collections.Generic;
 using System.Linq;

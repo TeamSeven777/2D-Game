@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using static _2D_Game.AnimatedSprite;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
-namespace Objects.Projectiles.EnemyProjectiles
+namespace _2D_Game
 {
     public class SpiderProjectile : IProjectile, IHitboxOwner
     {

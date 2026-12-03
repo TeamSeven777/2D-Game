@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Game1Helpers
+namespace _2D_Game
 {
     public class DeathHandler
 {
