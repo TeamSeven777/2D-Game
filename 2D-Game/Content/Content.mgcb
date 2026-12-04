@@ -37,6 +37,14 @@
 /processorParam:Version=3.8.5.0
 /build:Fonts/pixelFont.spritefont
 
+#begin Fonts/pixelFontEnd.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.5.0
+/build:Fonts/pixelFontEnd.spritefont
+
 #begin Fonts/Pixelzone-E4MV4.ttf
 /importer:FontImporter
 /processor:FontDescriptionProcessor
@@ -159,6 +167,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
 /build:Images/Fish.png
 
 #begin Images/fog1.png
@@ -767,6 +776,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
 /build:Sprites/FirepitSheet.png
 
 #begin Sprites/fishinghole.png
@@ -870,6 +880,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
 /build:Sprites/LitFirepit.png
 
 #begin Sprites/mosquito.png

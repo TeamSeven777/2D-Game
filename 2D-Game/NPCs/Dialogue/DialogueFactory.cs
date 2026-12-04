@@ -9,6 +9,7 @@ namespace _2D_Game
     public class DialogueFactory
     {
         private SpriteFont mainFont;
+        private SpriteFont endFont;
         //private int offsetX = 10; private int offsetY = 300;//temp values
 
         private static DialogueFactory instance = new DialogueFactory();
@@ -21,6 +22,7 @@ namespace _2D_Game
         public void LoadFonts(ContentManager content)
         {
             mainFont = content.Load<SpriteFont>("Fonts/pixelFont");
+            endFont = content.Load<SpriteFont>("Fonts/pixelFontEnd");
         }
 
         //idle animations
@@ -132,7 +134,7 @@ namespace _2D_Game
         public IDialogue CreateEndDialogue()
         {
             Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\end_text.txt");
-            return new Dialogue(dialogueList, mainFont);
+            return new Dialogue(dialogueList, endFont);
         }
 
         // Parser method for txt files
