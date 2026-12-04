@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -77,6 +78,28 @@ namespace _2D_Game
         public void UpdateEnd(GameTime gameTime)
         {
             UpdateControllers();
+
+
+
+            myGame.player.Update(gameTime);
+            myGame.roomManager.Update(gameTime, myGame.player.Position);
+            myGame.Camera.Follow(myGame.player.Position);
+            myGame.StateManager.EndTextTimer.Update(gameTime);
+            if (myGame.StateManager.EndTextTimer != null && myGame.StateManager.EndTextTimer.Ringing)
+            {
+                myGame.StateManager.EndDialogueCommand.Execute();
+                myGame.StateManager.EndTextTimer = new Timer(myGame.StateManager.EndTextDisplayTime);
+            }
+            if (!Playlist.Instance.isPlaying() && !myGame.GameCredits.CreditsActive && !myGame.GameCredits.CreditsDone) {
+                Playlist.Instance.ChangeSong(SongName.Credits, false);
+                myGame.GameCredits.CreditsActive = true;
+                myGame.StateManager.ActivateCredits();
+            }            
+        }
+        public void UpdateCredits(GameTime gameTime) {
+            UpdateControllers();
+            myGame.player.Update(gameTime);
+            myGame.roomManager.Update(gameTime, myGame.player.Position);
             myGame.GameCredits.Update(gameTime);
         }
         public void UpdateDialogue(GameTime gameTime)

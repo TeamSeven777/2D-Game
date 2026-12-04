@@ -129,6 +129,12 @@ namespace _2D_Game
             return Dialogue;
         }
 
+        public IDialogue CreateEndDialogue()
+        {
+            Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\end_text.txt");
+            return new Dialogue(dialogueList, mainFont);
+        }
+
         // Parser method for txt files
         public Queue<string> ParseTxtDialogue(string relativePath)
         { 

@@ -48,7 +48,6 @@ namespace _2D_Game
             LeftPhotoStartPos = CreditsStartPos - new Vector2(roomWidth / leftPhotoDiv, photoOffset);
             RightPhotoStartPos = CreditsStartPos + new Vector2(roomWidth / rightPhotoDiv, photoOffset);
             creditPhotos = creditsFactory.CreateCreditsPhotos();
-            Debug.Write(creditPhotos.Count);
             creditPhotoPos = new List<Vector2>();
             for (int i = 0; i < creditPhotos.Count; i++) {
                 creditPhotoPos.Add(Vector2.Zero);

@@ -10,7 +10,7 @@ using static _2D_Game.AnimatedSprite;
 namespace _2D_Game
 {
     public class GameStateManager //handles game state changes, and updates and draws based on states.
-{
+    {
         private Game1 myGame;
         public Dictionary<ControllerName, IController> controllers { get; private set; }
         public ControllerName[] controllerNames { get; private set; }
@@ -19,6 +19,13 @@ namespace _2D_Game
         public int LogsInFire { get; private set; }
         private GameUpdater myGameUpdater;
         private GameDrawer myGameDrawer;
+        private Vector2 playerEndPos;
+        public int EndTextCount { get; private set; } = 9;
+        public int EndTextDuration { get; private set; } = 36;
+        public int EndTextDisplayTime { get; private set; }
+        public int EndTextStart { get; private set; } = 4;
+        public Timer EndTextTimer { get; set; }
+        public ICommand EndDialogueCommand;
         public GameStateManager(Game1 game1)
         {
             myGame = game1;
@@ -32,6 +39,9 @@ namespace _2D_Game
             controllers.Add(ControllerName.Mouse, new MouseController(myGame));
             myGameUpdater = new GameUpdater(myGame, this);
             myGameDrawer = new GameDrawer(myGame);
+            playerEndPos = new Vector2(500, 400);
+            EndDialogueCommand = new NextDialogueCommand(myGame);
+            EndTextDisplayTime = EndTextDuration / EndTextCount;
         }
         public void StartGame()
         {
@@ -51,12 +61,22 @@ namespace _2D_Game
             CurrentState = GameState.End;
             controllers[ControllerName.Keyboard] = new KeyboardController(myGame, ControllerMode.EndMode);
             controllers[ControllerName.GamePad] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.EndMode);
-            myGame.roomManager.CurrentRoom.Deactivate();
-            //Playlist.Instance.ChangeSong(SongName.EndTheme, false);
-            //after end theme concludes, roll credits. ->transition from end sequence to credits
+            //myGame.roomManager.CurrentRoom.Deactivate();
+            Playlist.Instance.ChangeSong(SongName.EndTheme, false);
+            myGame.roomManager.CurrentRoom.MoveNPCsToFire();
+            myGame.player.stateMachine.direction = Direction.Down;
+            myGame.player.NextPosition = myGame.roomManager.CurrentRoom.TopLeft.ToVector2() + playerEndPos;
+            EndTextTimer = new Timer(EndTextStart);
+            myGame.CurrentDialogue = DialogueFactory.Instance.CreateEndDialogue();
+            //after end theme concludes, roll credits. ->transition from end sequence to credits         
+            
+        }
+        public void ActivateCredits() {
+            CurrentState = GameState.Credits;
             Playlist.Instance.ChangeSong(SongName.Credits, false);
             myGame.GameCredits.CreditsActive = true;
-        }      
+        }
+
         public void TogglePause()
         {
             if (CurrentState == GameState.Pause)
@@ -75,7 +95,7 @@ namespace _2D_Game
         }
         public void HandleDialogue()
         {
-            if (CurrentState !=GameState.Dialogue)
+            if (CurrentState !=GameState.Dialogue && CurrentState != GameState.End)
             {
                 CurrentState = GameState.Dialogue;
                 controllers[controllerNames[0]] = new KeyboardController(myGame, ControllerMode.DialogueMode);
@@ -86,9 +106,12 @@ namespace _2D_Game
                 if (!myGame.CurrentDialogue.Next())
                 {
                     myGame.CurrentDialogue = new NoDialogue();
-                    CurrentState = GameState.Playing;
-                    controllers[controllerNames[0]] = new KeyboardController(myGame, ControllerMode.MovementMode);
-                    controllers[controllerNames[1]] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.MovementMode);
+                    if (CurrentState != GameState.End)
+                    {
+                        CurrentState = GameState.Playing;
+                        controllers[controllerNames[0]] = new KeyboardController(myGame, ControllerMode.MovementMode);
+                        controllers[controllerNames[1]] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.MovementMode);
+                    }
                 }
                 else SoundEffectFactory.Instance.PlaySoundEffect(SoundName.Dialogue, true);
             }
@@ -106,13 +129,15 @@ namespace _2D_Game
                     myGameUpdater.UpdateStart(gameTime); break;
                 case GameState.End:
                     myGameUpdater.UpdateEnd(gameTime); break;
+                case GameState.Credits:
+                    myGameUpdater.UpdateCredits(gameTime); break;
                 default: //playing
                     myGameUpdater.UpdatePlay(gameTime); break;
             }
         }
         public void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
-            if(CurrentState == GameState.Start || CurrentState == GameState.End) myGameDrawer.DrawStartOrEnd(gameTime, spriteBatch);
+            if(CurrentState == GameState.Start ||  CurrentState == GameState.Credits || CurrentState == GameState.End) myGameDrawer.DrawStartOrEnd(gameTime, spriteBatch);
             else myGameDrawer.DrawGame(gameTime, spriteBatch);
         }
     }

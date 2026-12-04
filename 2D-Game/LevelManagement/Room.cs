@@ -20,12 +20,12 @@ namespace _2D_Game
         public Sprite FogOverlay;
         private bool fogMode = true;
         public bool ToggleAI = false;
+        private float distanceToFire = 200;
         
         public Room(Point gridPosition)
         {
             GridPosition = gridPosition;
-            DetermineRoomSongName(gridPosition);//TODO maybe just load this in via the xml stuff
-            
+            DetermineRoomSongName(gridPosition);//TODO maybe just load this in via the xml stuff            
         }
         private void DetermineRoomSongName(Point gridPos) {
             int row1 = 0, col1 = 0;
@@ -125,6 +125,11 @@ namespace _2D_Game
             fogMode = true;
         }
 
+        //specific method used for end cutscene
+        public void MoveNPCsToFire()
+        {
+            foreach (INPC npc in NPCs) npc.Position = npc.Position + new Vector2(0, distanceToFire);
+        }
         //TODO music changing methods         
     }
 }

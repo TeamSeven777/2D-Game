@@ -47,5 +47,9 @@ namespace _2D_Game
         {
             myAudioMananger.PlayPreviousSong(loops);
         }
+        public bool isPlaying()
+        {
+            return myAudioMananger.SongPlaying();
+        }
     }
 }
