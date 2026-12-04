@@ -19,7 +19,7 @@ namespace _2D_Game
         private readonly Dictionary<string, Texture2D> itemTextures = new(StringComparer.OrdinalIgnoreCase);
         private readonly Random random = new();
         private Texture2D itemSheet;
-        private Texture2D hotdogTexture, fishingrodTexture;
+        private Texture2D hotdogTexture, fishingrodTexture, fishTexture;
         private readonly Dictionary<string, Rectangle> itemTextureIInfo = new(StringComparer.OrdinalIgnoreCase);
 
         private static RoomContentFactory instance = new RoomContentFactory();
@@ -61,6 +61,7 @@ namespace _2D_Game
             itemTextureIInfo["SpeedShoes"] = new Rectangle(itemPos, itemSize);
             hotdogTexture = content.Load<Texture2D>("Images/hotdog");
             fishingrodTexture = content.Load<Texture2D>("Sprites/fishingRod");
+            fishTexture = content.Load<Texture2D>("Images/Fish");
         }
 
         public IObstacle CreateBlock(string type, Vector2 position, Vector2 size = new Vector2())
@@ -235,6 +236,8 @@ namespace _2D_Game
             {
                 case "hotdog":
                     return new HotdogItem(new Sprite(hotdogTexture, new Rectangle(0, 0, 32, 32)));
+                case "fish":
+                    return new HotdogItem(new Sprite(fishTexture, new Rectangle(0, 0, 32, 32)));
                 case "berry":
                     return new BerryItem(new Sprite(itemSheet, itemTextureIInfo["Berry"]));
                 case "explosive":
