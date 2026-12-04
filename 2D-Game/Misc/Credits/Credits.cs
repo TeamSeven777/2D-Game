@@ -21,7 +21,7 @@ namespace _2D_Game
         private int roomWidth;
         private int roomHeight;
         private float currentScrollDistance = 0;
-        private float maxScrollDistance;
+        private float maxScrollDistance; private float endOffset = 200f;
         private float scrollSpeed = 1f;
         private List<string> creditsText; private SpriteFont creditFont;
         private List<Texture2D> creditPhotos; 
@@ -42,7 +42,7 @@ namespace _2D_Game
             TopLeft = myGame.Camera.Position;
             CreditsStartPos = TopLeft + new Vector2(roomWidth/2, roomHeight);
             creditFont = creditsFactory.TextFont;
-            maxScrollDistance = (creditFont.MeasureString(creditsText[0]).Y+lineSpacing) *creditsText.Count + roomHeight;
+            maxScrollDistance = (creditFont.MeasureString(creditsText[0]).Y+lineSpacing) *creditsText.Count + roomHeight-endOffset;
 
             //side photos setup --very wonk
             LeftPhotoStartPos = CreditsStartPos - new Vector2(roomWidth / leftPhotoDiv, photoOffset);
@@ -65,6 +65,7 @@ namespace _2D_Game
             {
                 CreditsDone = true;
                 //play final song
+                Playlist.Instance.ChangeSong(SongName.CozyFireSR, true);
             }
             else { 
                 //nothing, done

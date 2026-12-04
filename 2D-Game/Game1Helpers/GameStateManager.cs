@@ -52,8 +52,9 @@ namespace _2D_Game
             controllers[ControllerName.Keyboard] = new KeyboardController(myGame, ControllerMode.EndMode);
             controllers[ControllerName.GamePad] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.EndMode);
             myGame.roomManager.CurrentRoom.Deactivate();
-            Playlist.Instance.ChangeSong(SongName.EndTheme, false);
-            //
+            //Playlist.Instance.ChangeSong(SongName.EndTheme, false);
+            //after end theme concludes, roll credits. ->transition from end sequence to credits
+            Playlist.Instance.ChangeSong(SongName.Credits, false);
             myGame.GameCredits.CreditsActive = true;
         }      
         public void TogglePause()

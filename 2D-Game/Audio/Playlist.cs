@@ -37,6 +37,7 @@ namespace _2D_Game
             _playlist.Add(SongName.Maze, content.Load<Song>("Music/maze"));
             _playlist.Add(SongName.BillieJean, content.Load<Song>("Music/Billie Jean (shortened)"));
             _playlist.Add(SongName.Birthday, content.Load<Song>("Music/birthday"));
+            _playlist.Add(SongName.Credits, content.Load<Song>("Music/theFriendsAlongTheWay"));
         }
         public void ChangeSong(SongName songName, bool loops) {
             if (_playlist.ContainsKey(songName)) myAudioMananger.PlaySong(_playlist[songName], loops);

@@ -481,6 +481,13 @@
 /processorParam:Version=3.8.5.0
 /build:Music/theDead.wav
 
+#begin Music/theFriendsAlongTheWay.wav
+/importer:WavImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.0
+/build:Music/theFriendsAlongTheWay.wav
+
 #begin Music/titleSample1.wav
 /importer:WavImporter
 /processor:SongProcessor
