@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Vector2 = Microsoft.Xna.Framework.Vector2;
 
-namespace Objects.Projectiles.PlayerProjectiles
+namespace _2D_Game
 {
     public class PlayerProjectileHandler : IProjectileHandler
     {

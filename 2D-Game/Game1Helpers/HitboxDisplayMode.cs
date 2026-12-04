@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using _2D_Game;
 
-namespace Game1Helpers
+namespace _2D_Game  
 {
     /*
      * Create a list of hitboxes to display visually, for debugging purposes.

@@ -23,6 +23,7 @@ namespace _2D_Game
                 _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
                 Texture2D screen = myGame.StateManager.CurrentState == GameState.Start ? myGame.startScreen : myGame.endScreen;
                 _spriteBatch.Draw(screen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+                myGame.playerNameInput.Draw(_spriteBatch);
                 _spriteBatch.End();
         }
         public void DrawGame(GameTime gameTime, SpriteBatch _spriteBatch)
@@ -57,7 +58,11 @@ namespace _2D_Game
             if (!myGame.bog.InBog) myGame.minimap.Draw(_spriteBatch, myGame.player.Position); //the minimap only covers the main 3x3 map
             myGame.weaponHotbar.Draw(_spriteBatch);
             myGame.itemHotbar.Draw(_spriteBatch);
-            if (myGame.StateManager.CurrentState == GameState.Pause) myGame.pauseMenu.Draw(_spriteBatch);
+            if (myGame.StateManager.CurrentState == GameState.Pause)
+            {
+                myGame.pauseMenu.Draw(_spriteBatch);
+                myGame.leaderboardDisplay.Draw(_spriteBatch);
+            }
             myGame.CurrentDialogue.Draw(_spriteBatch, new Vector2(myGame.middleOfScreen.X, myGame.middleOfScreen.Y + myGame.roomHeight / 4)); //draw 3/4 down screen in middle
             myGame.deathHandler.Draw(_spriteBatch);
             _spriteBatch.End();

@@ -29,6 +29,7 @@ namespace _2D_Game
         public void Update(GameTime gt) {
             if (Active)
             {
+                Time += gt.ElapsedGameTime.Milliseconds;
                 milliseconds += gt.ElapsedGameTime.TotalMilliseconds;
                 if (milliseconds >= 99)
                 {

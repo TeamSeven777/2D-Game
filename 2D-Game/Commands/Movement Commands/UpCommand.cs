@@ -18,6 +18,7 @@ namespace _2D_Game
         public void Execute()
         {
             myGame.player.MoveUp();
+            if(myGame.StateManager.CurrentState == GameState.End) myGame.playerNameInput.RecieveInput(Direction.Up);
         }
     }
 }

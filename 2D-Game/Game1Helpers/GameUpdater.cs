@@ -77,6 +77,7 @@ namespace _2D_Game
         public void UpdateEnd(GameTime gameTime)
         {
             UpdateControllers();
+            myGame.playerNameInput.Update(gameTime);
         }
         public void UpdateDialogue(GameTime gameTime)
         {

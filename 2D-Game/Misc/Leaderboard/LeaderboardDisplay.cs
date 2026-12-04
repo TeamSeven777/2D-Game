@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,14 +10,21 @@ namespace _2D_Game
 {
     public class LeaderboardDisplay
     {
-        LeaderboardData data;
-        public void PlayerNameInput()
+        private readonly LeaderboardData data;
+        private readonly SpriteFont font;
+        public LeaderboardDisplay(SpriteFont f, LeaderboardData scores)
         {
-
+            data = scores;
+            font = f;
+            font.LineSpacing = 24;
         }
         public void Draw(SpriteBatch sb)
         {
-
+            sb.DrawString(font, "Highscores", new Vector2(930,200), Color.White, 0.0f, Vector2.Zero, 1.5f, SpriteEffects.None, 0.0f);
+            for(int i = 0; i < 3; i++)
+            { 
+                    sb.DrawString(font, data.ToString(i), new Vector2(950, 240 + 80 * i), Color.White ,0.0f ,Vector2.Zero, 1.5f, SpriteEffects.None, 0.0f);
+            }
         }
     }
 }
