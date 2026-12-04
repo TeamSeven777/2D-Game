@@ -145,7 +145,7 @@ namespace _2D_Game
             bog.LoadContent(Content);
 
             // Load dungeon rooms and pass viewport dimensions
-            roomManager = new RoomManager(roomInitializer.LoadDungeon(@"bin\Debug\net9.0\Content\all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
+            roomManager = new RoomManager(roomInitializer.LoadDungeon(@"Content\all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
             Playlist.Instance.ChangeSong(SongName.TitleTheme, true);
         }
 
