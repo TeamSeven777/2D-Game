@@ -78,7 +78,7 @@ namespace _2D_Game
             {
                 Vector2 stringSize = creditFont.MeasureString(creditsText[i]);
                 Vector2 center = stringSize / 2f;
-                spriteBatch.DrawString(creditFont, creditsText[i], CreditsStartPos - new Vector2(0, currentScrollDistance-i*(stringSize.Y+lineSpacing)), Color.Aquamarine, 0f, center, 1f, SpriteEffects.None, 1f);
+                spriteBatch.DrawString(creditFont, creditsText[i], CreditsStartPos - new Vector2(0, currentScrollDistance-i*(stringSize.Y+lineSpacing)), Color.Crimson, 0f, center, 1f, SpriteEffects.None, 1f);
             }
             //photo drawing
             for (int i = 0; i < creditPhotos.Count && i < creditPhotoPos.Count; i++)
