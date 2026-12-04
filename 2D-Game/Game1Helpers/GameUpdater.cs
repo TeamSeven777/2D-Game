@@ -75,6 +75,13 @@ namespace _2D_Game
         {
             UpdateControllers();
         }
+        public void UpdateEndSequence(GameTime gameTime)
+        {
+            //only the fire animates, everything else is frozen
+            foreach (IObstacle obstacle in myGame.roomManager.CurrentRoom.Obstacles)
+                if (obstacle is _2D_Class.Firepit) obstacle.Update(gameTime);
+            myStateManager.UpdateEndSequence(gameTime);
+        }
         public void UpdateEnd(GameTime gameTime)
         {
             UpdateControllers();

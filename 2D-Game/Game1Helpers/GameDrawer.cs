@@ -48,6 +48,15 @@ namespace _2D_Game
             }
                 _spriteBatch.End();
         }
+        public void DrawEndSequence(GameTime gameTime, SpriteBatch _spriteBatch)
+        {
+            DrawGame(gameTime, _spriteBatch); //the room with the lit fire
+            float alpha = myGame.StateManager.EndFadeAlpha;
+            if (alpha <= 0f) return;
+            _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
+            _spriteBatch.Draw(myGame.endScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White * alpha); //end screen fades in on top
+            _spriteBatch.End();
+        }
         public void DrawGame(GameTime gameTime, SpriteBatch _spriteBatch)
         {
             

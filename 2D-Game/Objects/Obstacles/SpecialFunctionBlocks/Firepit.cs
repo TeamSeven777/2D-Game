@@ -33,13 +33,15 @@ namespace _2D_Class
             if (logsToAdd <= 0) return;
             ItemInventory.Instance.ChangeValue("Log", -logsToAdd);
             game.StateManager.AddLogsToFire(logsToAdd);
+            if (game.StateManager.LogsInFire >= GameStateManager.LogsNeeded)
+                Sprite = ObstacleSpriteFactory.Instance.CreateLitFirepitSprite(); //all logs in: light the fire
             }
 
         }
 
         public void Update(GameTime gameTime)
         {
-
+            Sprite.Update(gameTime); //animates the fire once it's lit
         }
 
         public void Draw(SpriteBatch sprbatch)

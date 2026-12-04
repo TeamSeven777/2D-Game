@@ -17,6 +17,7 @@ namespace _2D_Class
         Texture2D TreeSprites;
         Texture2D BushSprites;
         Texture2D FirepitSprite;
+        Texture2D LitFirepitSheet;
         Texture2D DoorSprites;
         Texture2D BoulderSprites;
         Texture2D FenceSprites;
@@ -36,6 +37,7 @@ namespace _2D_Class
             TreeSprites = content.Load<Texture2D>("Sprites/trees");
             BushSprites = content.Load<Texture2D>("Sprites/bushes");
             FirepitSprite = content.Load<Texture2D>("Sprites/FirePit");
+            LitFirepitSheet = content.Load<Texture2D>("Sprites/FirepitSheet");
             DoorSprites = content.Load<Texture2D>("Sprites/door");
             BoulderSprites = content.Load<Texture2D>("Sprites/boulders");
             FenceSprites = content.Load<Texture2D>("Sprites/fences");
@@ -51,6 +53,19 @@ namespace _2D_Class
         public ISprite CreateFirepitSprite()
         {
             ISprite sprite = new Sprite(FirepitSprite,new Rectangle(0,0,64,64));
+            sprite.Scale = new Vector2(2,2);
+            return sprite;
+        }
+
+        /// <summary>
+        /// Creates the burning fire pit animation (64x64 frames)
+        /// from <see cref="LitFirepitSheet"/>, shown once all the logs are in
+        /// </summary>
+        /// <returns></returns>
+        public ISprite CreateLitFirepitSprite()
+        {
+            Animation burning = new Animation(LitFirepitSheet, TimeSpan.FromMilliseconds(150), new Vector2(64), Vector2.Zero, LitFirepitSheet.Width);
+            ISprite sprite = new AnimatedSprite(burning, LitFirepitSheet);
             sprite.Scale = new Vector2(2,2);
             return sprite;
         }
