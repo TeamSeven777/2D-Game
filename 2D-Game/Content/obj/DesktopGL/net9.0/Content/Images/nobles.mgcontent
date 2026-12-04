@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <SourceFile>C:/Users/edwei/OneDrive/Documents/GitHub/2D-Game/2D-Game/Content/Images/nobles.png</SourceFile>
-  <SourceTime>2026-12-03T21:46:40.9050411-05:00</SourceTime>
+  <SourceTime>2026-12-04T14:26:15.582408-05:00</SourceTime>
   <DestFile>C:/Users/edwei/OneDrive/Documents/GitHub/2D-Game/2D-Game/Content/bin/DesktopGL/Content/Images/nobles.xnb</DestFile>
-  <DestTime>2026-12-03T21:49:16.5091528-05:00</DestTime>
+  <DestTime>2026-12-04T14:26:53.8911529-05:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-07-15T12:21:24-04:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
