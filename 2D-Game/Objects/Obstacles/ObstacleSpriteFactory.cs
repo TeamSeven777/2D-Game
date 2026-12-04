@@ -37,7 +37,7 @@ namespace _2D_Class
             TreeSprites = content.Load<Texture2D>("Sprites/trees");
             BushSprites = content.Load<Texture2D>("Sprites/bushes");
             FirepitSprite = content.Load<Texture2D>("Sprites/FirePit");
-            LitFirepitSheet = content.Load<Texture2D>("Sprites/Firepit-sheet");
+            LitFirepitSheet = content.Load<Texture2D>("Sprites/LitFirepit");
             DoorSprites = content.Load<Texture2D>("Sprites/door");
             BoulderSprites = content.Load<Texture2D>("Sprites/boulders");
             FenceSprites = content.Load<Texture2D>("Sprites/fences");
