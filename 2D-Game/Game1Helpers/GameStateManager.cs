@@ -17,6 +17,9 @@ namespace _2D_Game
         public GameState CurrentState { get; private set; }
         public const int LogsNeeded = 7;
         public int LogsInFire { get; private set; }
+        public const double FireBurnSeconds = 3.0; //how long the lit fire animates before the fade
+        public const double FadeSeconds = 1.5; //how long the fade into the end screen takes
+        public double EndSequenceTime { get; private set; }
         private GameUpdater myGameUpdater;
         private GameDrawer myGameDrawer;
         public GameStateManager(Game1 game1)
@@ -43,8 +46,29 @@ namespace _2D_Game
         public void AddLogsToFire(int amount)
         {
             LogsInFire += amount;
-            if (LogsInFire >= LogsNeeded) EndGame();
+            if (LogsInFire >= LogsNeeded) StartEndSequence();
         }
+
+        /// <summary>
+        /// Freezes the game so the lit fire can burn, then fades into the end screen.
+        /// Controllers are not updated during this, so the player can't move or pause.
+        /// </summary>
+        public void StartEndSequence()
+        {
+            CurrentState = GameState.EndSequence;
+            EndSequenceTime = 0;
+        }
+
+        public void UpdateEndSequence(GameTime gameTime)
+        {
+            EndSequenceTime += gameTime.ElapsedGameTime.TotalSeconds;
+            if (EndSequenceTime >= FireBurnSeconds + FadeSeconds) EndGame();
+        }
+
+        /// <summary>
+        /// 0 while the fire burns, then rises to 1 over the fade
+        /// </summary>
+        public float EndFadeAlpha => MathHelper.Clamp((float)((EndSequenceTime - FireBurnSeconds) / FadeSeconds), 0f, 1f);
 
         public void EndGame()
         {
@@ -101,6 +125,8 @@ namespace _2D_Game
                     myGameUpdater.UpdatePause(gameTime); break;
                 case GameState.Start:
                     myGameUpdater.UpdateStart(gameTime); break;
+                case GameState.EndSequence:
+                    myGameUpdater.UpdateEndSequence(gameTime); break;
                 case GameState.End:
                     myGameUpdater.UpdateEnd(gameTime); break;
                 default: //playing
@@ -110,6 +136,7 @@ namespace _2D_Game
         public void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
             if(CurrentState == GameState.Start || CurrentState == GameState.End) myGameDrawer.DrawStartOrEnd(gameTime, spriteBatch);
+            else if (CurrentState == GameState.EndSequence) myGameDrawer.DrawEndSequence(gameTime, spriteBatch);
             else myGameDrawer.DrawGame(gameTime, spriteBatch);
         }
     }
