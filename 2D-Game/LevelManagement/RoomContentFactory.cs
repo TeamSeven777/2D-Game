@@ -237,7 +237,7 @@ namespace _2D_Game
                 case "hotdog":
                     return new HotdogItem(new Sprite(hotdogTexture, new Rectangle(0, 0, 32, 32)));
                 case "fish":
-                    return new HotdogItem(new Sprite(fishTexture, new Rectangle(0, 0, 32, 32)));
+                    return new FishItem(new Sprite(fishTexture, new Rectangle(0, 0, 32, 32)));
                 case "berry":
                     return new BerryItem(new Sprite(itemSheet, itemTextureIInfo["Berry"]));
                 case "explosive":
