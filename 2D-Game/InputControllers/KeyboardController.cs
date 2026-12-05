@@ -35,6 +35,7 @@ namespace _2D_Game
                 RegisterCommand(Keys.D2, new UseRangedWeaponCommand(myGame));
                 RegisterCommand(Keys.D3, new UnEquipCommand(myGame));
                 RegisterCommand(Keys.H, new HitboxModeCommand(myGame));
+                RegisterCommand(Keys.B, new HitBogsModeCommand(myGame));
                 RegisterCommand(Keys.K, new ToggleAICommand(myGame.roomManager));
                 RegisterCommand(Keys.OemPeriod, new UnlimitedAmmoCommand(myGame));
                 RegisterCommand(Keys.Escape, new PauseMenuCommand(myGame));

@@ -26,6 +26,7 @@ namespace _2D_Game
                 myGame.roomManager.Draw(_spriteBatch);
                 foreach (IObstacle bound in myGame.boundaries) bound.Draw(_spriteBatch);
                 myGame.player.Draw(_spriteBatch);
+                myGame.hitboxMode.DrawHitboxes(_spriteBatch);
                 _spriteBatch.End();
 
                 _spriteBatch.Begin(samplerState: SamplerState.PointClamp); // no transform

@@ -92,7 +92,7 @@ namespace _2D_Game
             myGame.player.NextPosition = myGame.roomManager.CurrentRoom.TopLeft.ToVector2() + playerEndPos;
             EndTextTimer = new Timer(EndTextStart);
             myGame.CurrentDialogue = DialogueFactory.Instance.CreateEndDialogue();
-            //after end theme concludes, roll credits. ->transition from end sequence to credits         
+                
             
         }
         public void ActivateCredits() {

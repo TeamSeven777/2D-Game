@@ -84,6 +84,8 @@ namespace _2D_Game
             myGame.player.Update(gameTime);
             myGame.roomManager.Update(gameTime, myGame.player.Position);
             myGame.Camera.Follow(myGame.player.Position);
+            RoomCollisionHandler.Instance.Update(gameTime);
+            myGame.hitboxMode.Update(gameTime);
             myGame.StateManager.EndTextTimer.Update(gameTime);
             foreach (IObstacle obstacle in myGame.roomManager.CurrentRoom.Obstacles)
                 if (obstacle is _2D_Class.Firepit) obstacle.Update(gameTime);
