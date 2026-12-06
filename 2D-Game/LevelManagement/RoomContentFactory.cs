@@ -261,12 +261,18 @@ namespace _2D_Game
 
 
         public Sprite CreateFog()
-        {   
-            Sprite sprite = new Sprite(FogTexture, FogTexture.Bounds);
-            sprite.Color = Color.White * 0.95f;
-            sprite.Scale = new Vector2(2.25f);
+        {
+            Sprite sprite = new Sprite(FogTexture, FogTexture.Bounds)
+            {
+                Color = Color.White * 0.95f,
+                Scale = new Vector2(2.25f),
+                CurrentAlpha = 0.95f,
+                TargetAlpha = 0.95f,
+                FadeSpeed = 2.0f // Adjust as needed
+            };
             return sprite;
         }
+
 
     }
 }

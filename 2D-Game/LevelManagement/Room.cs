@@ -17,7 +17,7 @@ namespace _2D_Game
         public List<WorldItem> Items { get; private set; } = new List<WorldItem>();
         public SongName RoomSongName { get; private set; }
         //public Texture2D fogOverlay;
-        public Sprite FogOverlay;
+        public Sprite FogOverlay { get; set; }
         private bool fogMode = true;
         public bool ToggleAI = false;
         private float distanceToFire = 200;
@@ -55,9 +55,14 @@ namespace _2D_Game
             else if (gridPos == BogCoords) RoomSongName = SongName.Lost;
         }
 
+        public void UpdateFog(GameTime gameTime)
+        {
+            FogOverlay?.Update(gameTime);
+        }
+
         public void Update(GameTime gameTime, Vector2 playerPosition)
         {
-
+            
             for (int i = Obstacles.Count - 1; i >= 0; i--)
             {
                 Obstacles[i].Update(gameTime);
@@ -84,6 +89,7 @@ namespace _2D_Game
 
             foreach (var item in Items) 
                 item.Update(gameTime);
+                
         }
 
         public void Draw(SpriteBatch spriteBatch)
@@ -101,12 +107,11 @@ namespace _2D_Game
             foreach (var enemy in Enemies) 
                 enemy.Draw(spriteBatch);
 
-            if (fogMode) //spriteBatch.Draw(fogOverlay, new Rectangle(TopLeft, BottomRight), Color.White);
-                         FogOverlay.Draw(spriteBatch, new Vector2(TopLeft.X + FogOverlay.Origin.X + 200, TopLeft.Y + FogOverlay.Origin.Y + 200)); //TODO make this better?
-            // One possible solution would be to draw it attached to the camera, and only have the edges of the screen covered in the fog ~ Joe
-            // P.S. Or if we stick with this, make it a repeating textures so the edges touch, or have it overlap straightup
-
-
+            // Draw fog whenever it has any opacity (both when inactive AND while fading out)
+            if (FogOverlay != null && FogOverlay.CurrentAlpha > 0f)
+            {
+                FogOverlay.Draw(spriteBatch, new Vector2(TopLeft.X + FogOverlay.Origin.X + 200, TopLeft.Y + FogOverlay.Origin.Y + 200));
+            }
         }
         /// <summary>
         /// Turns on Enemy AI, and room song
@@ -114,7 +119,11 @@ namespace _2D_Game
         public void Activate()   { 
             foreach (var e in Enemies) e.Load();
             Playlist.Instance.ChangeSong(RoomSongName, true);
-            fogMode = false;
+
+            if (FogOverlay != null)
+            {
+                FogOverlay.TargetAlpha = 0f; // Fade out
+            }
         }
         /// <summary>
         /// Turns off Enemy AI
@@ -122,7 +131,11 @@ namespace _2D_Game
         public void Deactivate() { 
             foreach (var e in Enemies) e.Unload();
             Playlist.Instance.ChangeSong(SongName.NONE, true);
-            fogMode = true;
+
+            if (FogOverlay != null)
+            {
+                FogOverlay.TargetAlpha = 0.95f; // Fade back in
+            }
         }
 
         //specific method used for end cutscene
