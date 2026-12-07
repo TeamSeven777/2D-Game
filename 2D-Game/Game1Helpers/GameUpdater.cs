@@ -38,7 +38,7 @@ namespace _2D_Game
             //The player does should come first
             //~Player Actions~
             UpdateControllers();
-            if (myGame.IsActive && !myGame.bog.InBog && myGame.minimap.TryGetClickedRoomCenter(out Vector2 roomCenter))
+            if (myGame.IsActive && myStateManager.TeleportEnabled && !myGame.bog.InBog && myGame.minimap.TryGetClickedRoomCenter(out Vector2 roomCenter))
             {
                 myGame.player.Teleport(roomCenter);
                 myGame.Camera.Follow(myGame.player.Position);
@@ -60,10 +60,22 @@ namespace _2D_Game
             myGame.Enemies.Update(gameTime, myGame.player.Position);
             EnemyProjectileHandler.Instance.Update(gameTime);
 
+            myStateManager.CheatDelay.Update(gameTime);
+            if (myStateManager.CheatDelay.Ringing && myStateManager.Cheat1Pressed && myStateManager.Cheat2Pressed && myStateManager.Cheat3Pressed)
+            {
+                ItemInventory.Instance.Add(RoomContentFactory.Instance.CreateItem("Log"), 7); //log cheat
+                myStateManager.CheatDelay.Reset();
+            }
+            else if(myStateManager.CheatDelay.Ringing && myStateManager.Cheat1Pressed && myStateManager.Cheat2Pressed && myStateManager.Cheat4Pressed)
+            {
+                myStateManager.ToggleTeleport();
+                myStateManager.CheatDelay.Reset();
+            }
 
             RoomCollisionHandler.Instance.Update(gameTime);
             myGame.Camera.Follow(myGame.player.Position);
             myGame.hitboxMode.Update(gameTime);
+            myStateManager.Cheat1Pressed = myStateManager.Cheat2Pressed = myStateManager.Cheat3Pressed = myStateManager.Cheat4Pressed = false;
         }
 
         public void UpdatePause(GameTime gameTime) 

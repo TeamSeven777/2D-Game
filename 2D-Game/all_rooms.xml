@@ -19,13 +19,6 @@
       <Entity Type="Lily" X="650" Y="300" DialogueIndex="0"/>
     </NPCs>
     <Items>
-      <Entity Type="Log" X="850" Y="600" />
-	  <Entity Type="Log" X="840" Y="600" />
-	  <Entity Type="Log" X="830" Y="600" />
-	  <Entity Type="Log" X="820" Y="600" />
-	  <Entity Type="Log" X="810" Y="600" />
-	  <Entity Type="Log" X="800" Y="600" />
-	  <Entity Type="Log" X="790" Y="600" />
 		<Entity Type="Pebble" X="850" Y="550" />
 		<Entity Type="Pebble" X="275" Y="175" />
 		<Entity Type="Pebble" X="550" Y="150" />

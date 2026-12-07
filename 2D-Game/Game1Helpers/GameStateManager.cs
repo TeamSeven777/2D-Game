@@ -29,6 +29,12 @@ namespace _2D_Game
         public int EndTextStart { get; private set; } = 4;
         public Timer EndTextTimer { get; set; }
         public ICommand EndDialogueCommand;
+        public bool Cheat1Pressed { get; set; } = false; //combinations of cheat buttons result in certain cheats
+        public bool Cheat2Pressed { get; set; } = false;
+        public bool Cheat3Pressed { get; set; } = false;
+        public bool Cheat4Pressed { get; set; } = false;
+        public Timer CheatDelay { get; set; }
+        public bool TeleportEnabled { get; set; } = false;
         public GameStateManager(Game1 game1)
         {
             myGame = game1;
@@ -45,6 +51,7 @@ namespace _2D_Game
             playerEndPos = new Vector2(500, 400);
             EndDialogueCommand = new NextDialogueCommand(myGame);
             EndTextDisplayTime = EndTextDuration / EndTextCount;
+            CheatDelay = new Timer(1);
         }
         public void StartGame()
         {
@@ -58,22 +65,6 @@ namespace _2D_Game
             LogsInFire += amount;
             if (LogsInFire >= LogsNeeded) EndGame();
         }
-
-        /// <summary>
-        /// Freezes the game so the lit fire can burn, then fades into the end screen.
-        /// Controllers are not updated during this, so the player can't move or pause.
-        /// </summary>
-       /* public void StartEndSequence()
-        {
-            CurrentState = GameState.EndSequence;
-            EndSequenceTime = 0;
-        }
-
-        public void UpdateEndSequence(GameTime gameTime)
-        {
-            EndSequenceTime += gameTime.ElapsedGameTime.TotalSeconds;
-            if (EndSequenceTime >= FireBurnSeconds + FadeSeconds) EndGame();
-        }*/
 
         /// <summary>
         /// 0 while the fire burns, then rises to 1 over the fade
@@ -116,6 +107,10 @@ namespace _2D_Game
                 controllers[controllerNames[1]] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.PauseMode);
             }
 
+        }
+        public void ToggleTeleport() {
+            if (TeleportEnabled) TeleportEnabled = false;
+            else TeleportEnabled = true;
         }
         public void HandleDialogue()
         {
