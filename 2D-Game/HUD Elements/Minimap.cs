@@ -28,6 +28,15 @@ namespace _2D_Game
             pixel.SetData(new[] { Color.White });
         }
 
+        public bool[,] GetVisitedRooms() => (bool[,])visited.Clone();
+
+        public void RestoreVisitedRooms(bool[,] rooms)
+        {
+            for (int col = 0; col < Cols; col++)
+                for (int row = 0; row < Rows; row++)
+                    visited[col, row] = rooms[col, row];
+        }
+
         public bool TryGetClickedRoomCenter(out Vector2 roomCenter)
         {
             roomCenter = Vector2.Zero;

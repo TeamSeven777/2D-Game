@@ -67,6 +67,11 @@ namespace _2D_Game
             if (LogsInFire >= LogsNeeded) EndGame();
         }
 
+        public void RestoreLogsInFire(int amount)
+        {
+            LogsInFire = amount;
+        }
+
         /// <summary>
         /// 0 while the fire burns, then rises to 1 over the fade
         /// </summary>

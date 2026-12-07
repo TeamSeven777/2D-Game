@@ -37,7 +37,7 @@ namespace _2D_Game
                 }
                 if(opacity >= 1)
                 {
-                    MyGame.ResetGame();
+                    MyGame.ResetGame(keepProgress: true);
                 }
             }
         }

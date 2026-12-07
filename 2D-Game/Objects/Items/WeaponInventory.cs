@@ -57,6 +57,11 @@ namespace _2D_Game
                 Weapons[tool] += ammo;
         }
 
+        public void SetAmmo(Tool tool, int ammo)
+        {
+            Weapons[tool] = ammo;
+        }
+
         public int GetAmmo(Tool tool)
         {
             if (Weapons.ContainsKey(tool))
