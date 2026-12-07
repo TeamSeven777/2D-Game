@@ -61,6 +61,17 @@ namespace _2D_Game
             CurrentRoom?.Update(gameTime, playerPosition);
         }
 
+        /// <summary>
+        /// World positions of every uncollected item named <paramref name="itemName"/> still lying in any room
+        /// </summary>
+        public IEnumerable<Vector2> GetItemPositions(string itemName)
+        {
+            return rooms.Values
+                .SelectMany(room => room.Items)
+                .Where(item => !item.IsCollected && item.ItemData?.Name == itemName)
+                .Select(item => item.Position);
+        }
+
         public void Draw(SpriteBatch spriteBatch)
         {
             foreach (var room in rooms.Values)

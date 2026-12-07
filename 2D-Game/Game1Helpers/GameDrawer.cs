@@ -87,7 +87,7 @@ namespace _2D_Game
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp); // no transform
             myGame._statusDisplay.Draw(_spriteBatch);
             myGame.CurTime.Draw(_spriteBatch);
-            if (!myGame.bog.InBog) myGame.minimap.Draw(_spriteBatch, myGame.player.Position); //the minimap only covers the main 3x3 map
+            if (!myGame.bog.InBog) myGame.minimap.Draw(_spriteBatch, myGame.player.Position, myGame.roomManager.GetItemPositions("Log"));
             myGame.weaponHotbar.Draw(_spriteBatch);
             myGame.itemHotbar.Draw(_spriteBatch);
             if (myGame.StateManager.CurrentState == GameState.Pause) myGame.pauseMenu.Draw(_spriteBatch);

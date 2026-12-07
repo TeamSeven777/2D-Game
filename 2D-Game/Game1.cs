@@ -84,12 +84,12 @@ namespace _2D_Game
             middleOfScreen = new Vector2(roomWidth / 2, roomHeight / 2);
             int CellWidth = 60;
 
-            minimap = new Minimap(GraphicsDevice, new Point(10), CellWidth, roomWidth, roomHeight);
             worldWidth = roomWidth * 3;
             worldHeight = roomHeight * 3;
             Vector2 startRoomOrigin = new Vector2(0, worldHeight - roomHeight);
 
             background = Content.Load<Texture2D>("Images/FullMap2");
+            minimap = new Minimap(GraphicsDevice, new Point(10), CellWidth, roomWidth, roomHeight, background);
             startScreen = Content.Load<Texture2D>("Images/FourestSevenTitleCard-crop");
             endScreen = Content.Load<Texture2D>("Images/endScreen");
             hudFont = Content.Load<SpriteFont>("Fonts/pixelFont");
