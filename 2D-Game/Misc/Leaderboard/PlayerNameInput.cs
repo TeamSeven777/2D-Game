@@ -6,6 +6,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Schema;
 
 namespace _2D_Game
 {
@@ -17,10 +18,14 @@ namespace _2D_Game
         int CurrentIndex = 0;
         float inputCooldown = 0.0f;
         SpriteFont font;
+        private readonly LeaderboardData data;
+        private readonly GameStateManager stateManager;
         float opacity = 0.0f;
 
-        public PlayerNameInput(SpriteFont f)
+        public PlayerNameInput(SpriteFont f,LeaderboardData lbd, GameStateManager gsm)
         {
+            stateManager = gsm;
+            data = lbd;
             font = f;
             name = "AAAAA".ToCharArray();
             alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
@@ -33,7 +38,7 @@ namespace _2D_Game
                 {
                     case (Direction.Up):
                         CurrentAlphabet++;
-                        if (CurrentAlphabet == alphabet.Count() - 1)
+                        if (CurrentAlphabet >= alphabet.Count() - 1)
                         {
                             CurrentAlphabet = 0;
                         }
@@ -48,23 +53,30 @@ namespace _2D_Game
                         name[CurrentIndex] = alphabet[CurrentAlphabet];
                         break;
                     case (Direction.Right):
-                        if (CurrentIndex < 3)
+                        if (CurrentIndex < name.Count() - 1)
                         {
                             CurrentIndex++;
+                            CurrentAlphabet = Array.IndexOf(alphabet, name[CurrentIndex]);
                         }
-                        if (CurrentIndex >= 3)
+                        if (CurrentIndex >= name.Count() -1)
                         {
-                            //end sequence
+                            if(data.scores.Count > 0)
+                                data.InsertCurTime(new string(name));
+                            else
+                                data.AddCurTime(new string(name));
+                            stateManager.ResetGame();
+                            data.Write();
                         }
                         break;
                     case (Direction.Left):
                         if (CurrentIndex > 0)
                         {
                             CurrentIndex--;
+                            CurrentAlphabet = Array.IndexOf(alphabet, name[CurrentIndex]);
                         }
                         break;
                 }
-                inputCooldown = 100;
+                inputCooldown = 200;
             }
         }
         public void Update(GameTime gameTime)
@@ -74,10 +86,13 @@ namespace _2D_Game
 
         public void Draw(SpriteBatch sb)
         {
-            sb.DrawString(font, "Enter your name:",new Vector2(540, 300), Color.White);
-            for (int i = 0; i < name.Length; i++)
+            if (stateManager.CurrentState == GameState.End)
             {
-                sb.DrawString(font, name[i].ToString(), new Vector2(500 + 10*i, 350), Color.White);
+                sb.DrawString(font, "Enter your name:", new Vector2(540, 600), Color.White);
+                for (int i = 0; i < name.Length; i++)
+                {
+                    sb.DrawString(font, name[i].ToString(), new Vector2(500 + 10 * i, 600), Color.White);
+                }
             }
         }
 

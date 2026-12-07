@@ -19,10 +19,11 @@ namespace _2D_Game
         public List<Tuple<string, string>> scores;
         public Stopwatch stopwatch;
 
-        public LeaderboardData(string data)
+        public LeaderboardData(string data, Stopwatch stop)
         {
             filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, data);
             scores = new List<Tuple<string, string>>();
+            stopwatch = stop;
             Read(filePath);
         }
 
@@ -30,33 +31,58 @@ namespace _2D_Game
         {
             sr = new StreamReader(data);
             //Loads the top 3 scores to display
-            for (int i = 0; i < 3; i++)
-            {
+            int i = 0;
+            while (i < 10 && !sr.EndOfStream) {
                 string name = sr.ReadLine();
+                name = name.Substring(name.IndexOf(' ') + 1);
                 string time = sr.ReadLine();
                 Tuple<string, string> temp = new Tuple<string, string>(name, time);
                 scores.Add(temp);
+                i++;
             }
             sr.Close();
         }
-        public void Write(string name)
+        public void Write()
         {
             sw = new StreamWriter(filePath);
             int place = 1;
-            foreach(Tuple<string,string> x in scores)
+            for(int i = 0; i < 10 && i < scores.Count; i++)
             {
-                if(stopwatch.Time >= ParseTime(x.Item2))
-                {
-                    sw.WriteLine(place + " " + name);
-                    sw.WriteLine(stopwatch.ToString());
-                }
-                else
-                {
+                    sw.WriteLine(place + ". " + scores[i].Item1);
+                    sw.WriteLine(scores[i].Item2);
                     place++;
-                }
             }
             sw.Close();
         }
+        public void InsertCurTime(string name)
+        {
+            double newTime = ParseTime(stopwatch.ToString(false));
+            int i = 0;
+            bool inserted = false;
+            while (i+1 < scores.Count && !inserted)
+            {
+                if(newTime < ParseTime(scores[i + 1].Item2))
+                {
+                    scores.Insert(i, new Tuple<string, string>(name, stopwatch.ToString(false)));
+                    inserted = true;
+                }
+                else
+                {
+                    i++;
+                }
+            }
+            if (!inserted)
+            {
+              scores.Insert(i+1, new Tuple<string, string>(name, stopwatch.ToString(false)));
+            }
+        }
+
+        public void AddCurTime(string name)
+        {
+            double newTime = ParseTime(stopwatch.ToString(false));
+            scores.Add(new Tuple<string, string>(name, stopwatch.ToString(false)));  
+        }
+
         public int ParseTime(string time)
         {
             int score = 0;

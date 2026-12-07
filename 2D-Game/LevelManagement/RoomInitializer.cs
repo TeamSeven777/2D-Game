@@ -38,7 +38,7 @@ namespace _2D_Game
             // Load assets via factory
             contentFactory.LoadContent(content);
             
-
+            
             XDocument doc = XDocument.Load(filePath);
 
             // Parse XML document to load rooms and their contents one-by-one

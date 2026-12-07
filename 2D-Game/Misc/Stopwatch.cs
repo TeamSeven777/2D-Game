@@ -11,7 +11,6 @@ namespace _2D_Game
 {
     public class Stopwatch
 {
-        public double Time = 0.0;
         private double milliseconds = 0.0;
         private double seconds = 0.0;
         private double minutes = 0.0;
@@ -29,7 +28,6 @@ namespace _2D_Game
         public void Update(GameTime gt) {
             if (Active)
             {
-                Time += gt.ElapsedGameTime.Milliseconds;
                 milliseconds += gt.ElapsedGameTime.TotalMilliseconds;
                 if (milliseconds >= 99)
                 {
@@ -64,13 +62,22 @@ namespace _2D_Game
         }
         public void Reset()
         {
-            Time = 0;
+            milliseconds = 0;
+            seconds = 0;
+            minutes = 0;
         }
 
-        override public string ToString()
+        public string ToString(bool includeTimeEquals = true)
         {
-            string counter = $" Time = {minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
-
+            string counter;
+            if (includeTimeEquals)
+            {
+                counter = $" Time = {minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
+            }
+            else
+            {
+                counter = $"{minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
+            }
             return counter;
         }
     }

@@ -53,7 +53,11 @@ namespace _2D_Game
             controllers[ControllerName.GamePad] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.EndMode);
             myGame.roomManager.CurrentRoom.Deactivate();
             Playlist.Instance.ChangeSong(SongName.EndTheme, false);
-        }      
+        }    
+        public void ResetGame()
+        {
+            myGame.ResetGame();
+        }
         public void TogglePause()
         {
             if (CurrentState == GameState.Pause)
