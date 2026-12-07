@@ -59,6 +59,7 @@ namespace _2D_Game
             controllers[ControllerName.Keyboard] = new KeyboardController(myGame, ControllerMode.MovementMode);
             controllers[ControllerName.GamePad] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.MovementMode);
             myGame.roomManager.CurrentRoom.Activate();
+            myGame.CurTime.Reset(); myGame.CurTime.Resume();
         }
         public void AddLogsToFire(int amount)
         {
@@ -74,6 +75,7 @@ namespace _2D_Game
         public void EndGame()
         {
             CurrentState = GameState.End;
+            myGame.CurTime.Pause();
             controllers[ControllerName.Keyboard] = new KeyboardController(myGame, ControllerMode.EndMode);
             controllers[ControllerName.GamePad] = new GamePadController(PlayerIndex.One, myGame, ControllerMode.EndMode);
             //myGame.roomManager.CurrentRoom.Deactivate();

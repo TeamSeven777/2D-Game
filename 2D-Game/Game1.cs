@@ -106,7 +106,6 @@ namespace _2D_Game
             player = new DefaultPlayer(startRoomOrigin + middleOfScreen);
             _statusDisplay = new StatusDisplay(this, hudFont);
             Camera.Follow(player.Position);
-           // gameGPS = new GameGPS(player.Position, roomWidth, roomHeight);
 
 
             ItemInventory.Instance.LoadContent(Content, roomInitializer.CurrentRoom);

@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,10 +12,10 @@ namespace _2D_Game
 {
     public class Stopwatch
 {
-        public double Time = 0.0;
-        private double milliseconds = 0.0;
-        private double seconds = 0.0;
-        private double minutes = 0.0;
+        public TimeSpan Time;
+        private int milliseconds = 0; 
+        private int seconds = 0; 
+        private int minutes = 0;
         bool Active = true;
 
         SpriteFont HudFont;
@@ -29,19 +30,11 @@ namespace _2D_Game
         public void Update(GameTime gt) {
             if (Active)
             {
-                milliseconds += gt.ElapsedGameTime.TotalMilliseconds;
-                if (milliseconds >= 99)
-                {
-                    milliseconds = 0;
-                }
+                Time = Time + gt.ElapsedGameTime;
+                milliseconds = Time.Milliseconds /10; 
+                seconds = Time.Seconds;
+                minutes = Time.Minutes;
 
-                seconds += gt.ElapsedGameTime.TotalSeconds;
-                if (seconds >= 60)
-                {
-                    seconds = 0;
-                }
-
-                minutes = gt.TotalGameTime.Minutes;
             }
         }
 
@@ -63,10 +56,10 @@ namespace _2D_Game
         }
         public void Reset()
         {
-            Time = 0;
-            milliseconds = 0.0;
-            seconds = 0.0;
-            minutes = 0.0;
+            Time = new TimeSpan(0, 0, 0);
+            milliseconds = 0;
+            seconds = 0;
+            minutes = 0;
         }
 
         override public string ToString()
