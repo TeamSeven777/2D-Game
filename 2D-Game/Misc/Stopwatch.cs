@@ -64,6 +64,9 @@ namespace _2D_Game
         public void Reset()
         {
             Time = 0;
+            milliseconds = 0.0;
+            seconds = 0.0;
+            minutes = 0.0;
         }
 
         override public string ToString()
