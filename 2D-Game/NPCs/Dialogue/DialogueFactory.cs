@@ -9,6 +9,7 @@ namespace _2D_Game
     public class DialogueFactory
     {
         private SpriteFont mainFont;
+        private SpriteFont endFont;
         //private int offsetX = 10; private int offsetY = 300;//temp values
 
         private static DialogueFactory instance = new DialogueFactory();
@@ -21,6 +22,7 @@ namespace _2D_Game
         public void LoadFonts(ContentManager content)
         {
             mainFont = content.Load<SpriteFont>("Fonts/pixelFont");
+            endFont = content.Load<SpriteFont>("Fonts/pixelFontEnd");
         }
 
         //idle animations
@@ -124,9 +126,15 @@ namespace _2D_Game
             if (dialogueIndex == 0) dialogueList.Enqueue("You need a fishing rod to fish.");
             else if (dialogueIndex == 1) dialogueList.Enqueue("You need bait to use the fishing rod.");
             else if (dialogueIndex == 2) dialogueList.Enqueue("You caught a log!");
-            else if (dialogueIndex == 3) dialogueList.Enqueue("You caught a fish (well... is that a fish?)!");
+            else if (dialogueIndex == 3) dialogueList.Enqueue("You caught a fish!");
             Dialogue = new Dialogue(dialogueList, mainFont);
             return Dialogue;
+        }
+
+        public IDialogue CreateEndDialogue()
+        {
+            Queue<string> dialogueList = ParseTxtDialogue(@"NPCs\Dialogue\TextFiles\end_text.txt");
+            return new Dialogue(dialogueList, endFont);
         }
 
         // Parser method for txt files
@@ -144,6 +152,7 @@ namespace _2D_Game
             }
             return dialogueList;
         }
-        
+
+
     }
 }

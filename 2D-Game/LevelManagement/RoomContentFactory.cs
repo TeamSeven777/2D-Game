@@ -13,13 +13,14 @@ namespace _2D_Game
     {
         // Assets
         private Texture2D ghostSheet, ghostAttackSheet, mosquitoSheet, spiderSheet;
+        private readonly Dictionary<string, Func<Vector2, IEnemy>> enemyCreators = new(StringComparer.OrdinalIgnoreCase);
 
         private Texture2D teamSheet, signTexture, textGraveTexture;
         public Texture2D FogTexture { get; private set; }
         private readonly Dictionary<string, Texture2D> itemTextures = new(StringComparer.OrdinalIgnoreCase);
         private readonly Random random = new();
         private Texture2D itemSheet;
-        private Texture2D hotdogTexture, fishingrodTexture;
+        private Texture2D hotdogTexture, fishingrodTexture, fishTexture;
         private readonly Dictionary<string, Rectangle> itemTextureIInfo = new(StringComparer.OrdinalIgnoreCase);
 
         private static RoomContentFactory instance = new RoomContentFactory();
@@ -36,6 +37,7 @@ namespace _2D_Game
             ghostAttackSheet = content.Load<Texture2D>("Sprites/Test-Ghost-Melee-Attack-N");
             mosquitoSheet = content.Load<Texture2D>("Sprites/mosquito");
             spiderSheet = content.Load<Texture2D>("Sprites/Spider");
+            RegisterEnemies();
 
             // NPC sprite sheets
             teamSheet = content.Load<Texture2D>("Sprites/TeamIdles-Sheet");
@@ -61,6 +63,7 @@ namespace _2D_Game
             itemTextureIInfo["SpeedShoes"] = new Rectangle(itemPos, itemSize);
             hotdogTexture = content.Load<Texture2D>("Images/hotdog");
             fishingrodTexture = content.Load<Texture2D>("Sprites/fishingRod");
+            fishTexture = content.Load<Texture2D>("Images/Fish");
         }
 
         public IObstacle CreateBlock(string type, Vector2 position, Vector2 size = new Vector2())
@@ -155,34 +158,32 @@ namespace _2D_Game
             return block;
         }
 
+        /// <summary>
+        /// Every enemy that can be spawned from the room xml. To add one, load its sheet in LoadContent and add it here
+        /// </summary>
+        private void RegisterEnemies()
+        {
+            enemyCreators.Clear();
+            //Ghost: 12 frames of 256x256 in one row, attack is 24 frames of 256x256 in one row
+            enemyCreators["Ghost"] = pos => new Ghost(
+                CreateEnemySprite(ghostSheet, 100, new Vector2(256), Vector2.Zero, 0.5f),
+                CreateEnemySprite(ghostAttackSheet, 50, new Vector2(256), Vector2.Zero, 0.5f),
+                pos);
+            //Mosquito: 6 frames of 96x96 per row, row 1 is the side view
+            enemyCreators["Mosquito"] = pos => new Mosquito(CreateEnemySprite(mosquitoSheet, 80, new Vector2(96), new Vector2(0, 96), 1f), pos);
+            //Spider: 6 frames of 64x64 per row, row 1 is the side view
+            enemyCreators["Spider"] = pos => new Spider(CreateEnemySprite(spiderSheet, 80, new Vector2(64), new Vector2(0, 64), 1f), pos);
+        }
+
+        private static AnimatedSprite CreateEnemySprite(Texture2D sheet, int frameMs, Vector2 frameSize, Vector2 rowOffset, float scale)
+        {
+            Animation animation = new(sheet, TimeSpan.FromMilliseconds(frameMs), frameSize, rowOffset, sheet.Width);
+            return new AnimatedSprite(animation, sheet) { Scale = new Vector2(scale) };
+        }
+
         public IEnemy CreateEnemy(string type, Vector2 position)
         {
-            if (type.Equals("Ghost", StringComparison.OrdinalIgnoreCase))
-            {
-                Animation ghostIdle = new(ghostSheet, TimeSpan.FromMilliseconds(100), new Vector2(256, 256), Vector2.Zero, ghostSheet.Width);
-                AnimatedSprite ghostSpr = new(ghostIdle, ghostSheet) { Scale = new Vector2(0.5f) };
-
-                Animation ghostAttack = new(ghostAttackSheet, TimeSpan.FromMilliseconds(50), new Vector2(256, 256), Vector2.Zero, ghostAttackSheet.Width);
-                AnimatedSprite ghostAttackSpr = new(ghostAttack, ghostAttackSheet) { Scale = new Vector2(0.5f) };
-
-                return new Ghost(ghostSpr, ghostAttackSpr, position);
-            }
-            else if (type.Equals("Mosquito", StringComparison.OrdinalIgnoreCase))
-            {
-                Animation mosquitoFly = new(mosquitoSheet, TimeSpan.FromMilliseconds(80), new Vector2(96, 96), new Vector2(0, 96), mosquitoSheet.Width);
-                AnimatedSprite mosquitoSpr = new(mosquitoFly, mosquitoSheet) { Scale = Vector2.One };
-
-                return new Mosquito(mosquitoSpr, position);
-            }
-            else if (type.Equals("Spider", StringComparison.OrdinalIgnoreCase))
-            {
-                Animation spiderIdle = new(spiderSheet, TimeSpan.FromMilliseconds(80), new Vector2(64, 64), new Vector2(0, 64), spiderSheet.Width);
-                AnimatedSprite spiderSpr = new(spiderIdle, spiderSheet) { Scale = Vector2.One };
-
-                return new Spider(spiderSpr, position);
-            }
-
-            return null;
+            return enemyCreators.TryGetValue(type, out var create) ? create(position) : null;
         }
 
         public INPC CreateNPC(string type, Vector2 position, int dialogueIndex)
@@ -235,6 +236,8 @@ namespace _2D_Game
             {
                 case "hotdog":
                     return new HotdogItem(new Sprite(hotdogTexture, new Rectangle(0, 0, 32, 32)));
+                case "fish":
+                    return new FishItem(new Sprite(fishTexture, new Rectangle(0, 0, 32, 32)));
                 case "berry":
                     return new BerryItem(new Sprite(itemSheet, itemTextureIInfo["Berry"]));
                 case "explosive":
@@ -258,12 +261,18 @@ namespace _2D_Game
 
 
         public Sprite CreateFog()
-        {   
-            Sprite sprite = new Sprite(FogTexture, FogTexture.Bounds);
-            sprite.Color = Color.White * 0.95f;
-            sprite.Scale = new Vector2(2.25f);
+        {
+            Sprite sprite = new Sprite(FogTexture, FogTexture.Bounds)
+            {
+                Color = Color.White * 0.95f,
+                Scale = new Vector2(2.25f),
+                CurrentAlpha = 0.95f,
+                TargetAlpha = 0.95f,
+                FadeSpeed = 2.0f // Adjust as needed
+            };
             return sprite;
         }
+
 
     }
 }

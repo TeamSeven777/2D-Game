@@ -26,6 +26,17 @@ namespace _2D_Game
             CurrentRoom = rooms.ContainsKey(initRoom) ? rooms[initRoom] : null;
             roomWidth = CurrentRoom.BottomRight.X;
             roomHeight = CurrentRoom.BottomRight.Y;
+
+             // Ensure the starting room begins completely clear of fog immediately on load
+            if (CurrentRoom != null)
+            {
+                CurrentRoom.Activate();
+                if (CurrentRoom.FogOverlay != null)
+                {
+                    CurrentRoom.FogOverlay.CurrentAlpha = 0f;
+                    CurrentRoom.FogOverlay.Color = Color.White * 0f;
+                }
+            }
         }
 
         public void Update(GameTime gameTime, Vector2 playerPosition)
@@ -41,7 +52,24 @@ namespace _2D_Game
                 CurrentRoom.Activate();
             }
 
+            // Update fog fade transitions for all rooms (so exited rooms fade back in)
+            foreach (var room in rooms.Values)
+            {
+                room.UpdateFog(gameTime);
+            }
+
             CurrentRoom?.Update(gameTime, playerPosition);
+        }
+
+        /// <summary>
+        /// World positions of every uncollected item named <paramref name="itemName"/> still lying in any room
+        /// </summary>
+        public IEnumerable<Vector2> GetItemPositions(string itemName)
+        {
+            return rooms.Values
+                .SelectMany(room => room.Items)
+                .Where(item => !item.IsCollected && item.ItemData?.Name == itemName)
+                .Select(item => item.Position);
         }
 
         public void Draw(SpriteBatch spriteBatch)

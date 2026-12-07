@@ -34,7 +34,7 @@ namespace _2D_Game
             else if (controllerMode == ControllerMode.EndMode)
             {
                 RegisterCommand(Buttons.Back, new QuitCommand(myGame));
-                RegisterCommand(Buttons.RightShoulder, new ResetCommand(myGame));
+                RegisterCommand(Buttons.RightStick, new ResetCommand(myGame));
             }
             else if (controllerMode == ControllerMode.StartMode)
             {
@@ -49,7 +49,7 @@ namespace _2D_Game
             {
                 RegisterCommand(Buttons.Start, new PauseMenuCommand(myGame));
                 RegisterCommand(Buttons.Back, new QuitCommand(myGame));
-                RegisterCommand(Buttons.RightShoulder, new ResetCommand(myGame));
+                RegisterCommand(Buttons.RightStick, new ResetCommand(myGame));
             }
             //gamepad controls
 

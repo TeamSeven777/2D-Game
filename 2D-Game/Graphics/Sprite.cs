@@ -21,6 +21,10 @@ namespace _2D_Game
         public float LayerDepth {  get; set; }
         public SpriteEffects Effects { get; set; }
 
+        public float CurrentAlpha { get; set; } = 1f;
+        public float TargetAlpha { get; set; } = 1f;
+        public float FadeSpeed { get; set; } = 0f;
+
         //The sprite sheet and its location on the sheet
         public Texture2D Content { get; set; }
         public Rectangle SourceRectangle { get; set; }
@@ -82,8 +86,20 @@ namespace _2D_Game
         /// Does nothing right now
         /// </summary>
         /// <param name="gt"></param>
-        public void Update(GameTime gt) { }
+        public void Update(GameTime gt)
+        {
+            if (CurrentAlpha != TargetAlpha)
+            {
+                float dt = (float)gt.ElapsedGameTime.TotalSeconds;
 
+                if (CurrentAlpha < TargetAlpha)
+                    CurrentAlpha = MathHelper.Min(CurrentAlpha + FadeSpeed * dt, TargetAlpha);
+                else
+                    CurrentAlpha = MathHelper.Max(CurrentAlpha - FadeSpeed * dt, TargetAlpha);
+
+                Color = Color.White * CurrentAlpha;
+            }
+        }
 
     }
 }

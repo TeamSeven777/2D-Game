@@ -109,6 +109,9 @@ namespace _2D_Game
                 previousSongVolume = songVolume;
             }
         }
+        public bool SongPlaying() {
+            return MediaPlayer.State == MediaState.Playing;
+        }
         public void Update() 
         {
             //manage active SFX

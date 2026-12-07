@@ -1,1 +1,1 @@
-﻿public enum SongName { CozyFire, CozyFireSR, EndTheme, Lost, Maze, TheDead, TitleTheme, StarterRoomTheme, OminousLair, NPCTheme, EchoesOfTheBlue, EightLeggedDemons, Birthday, BillieJean, NONE}//names of each song
+﻿public enum SongName { CozyFire, CozyFireSR, EndTheme, Lost, Maze, TheDead, TitleTheme, StarterRoomTheme, OminousLair, NPCTheme, EchoesOfTheBlue, EightLeggedDemons, Birthday, Credits, BillieJean, NONE}//names of each song

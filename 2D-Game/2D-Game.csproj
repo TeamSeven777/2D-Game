@@ -15,7 +15,7 @@
     <None Remove="Icon.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="bin\Debug\net9.0\Content\all_rooms.xml" />
+    <Content Include="all_rooms.xml" />
   </ItemGroup>
   <ItemGroup>
     <None Update="NPCs\Dialogue\TextFiles\**\*.txt">

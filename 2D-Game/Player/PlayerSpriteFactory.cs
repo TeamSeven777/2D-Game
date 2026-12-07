@@ -14,6 +14,7 @@ namespace _2D_Game
         private Texture2D PlayerSpritesheet;
         private Texture2D Stick;
         private Texture2D SlingshotSprite;
+        private Texture2D boggus;
         private int spriteSize = 32*16; //for player
         private TimeSpan FrameDelay;
 
@@ -29,6 +30,7 @@ namespace _2D_Game
             PlayerSpritesheet = content.Load<Texture2D>("Sprites/Player_Sheet");
             Stick = content.Load<Texture2D>("Sprites/Stick");
             SlingshotSprite = content.Load<Texture2D>("Sprites/slingshot");
+            boggus = content.Load<Texture2D>("Images/boggus");
         }
 
         //idle animations
@@ -193,7 +195,6 @@ namespace _2D_Game
             //
             return ToolSprite;
         }
-
         public ISprite CreateTool(Tool tool)
         {
             ISprite ToolSprite;
@@ -205,6 +206,10 @@ namespace _2D_Game
                 default : ToolSprite = null; break;
             }
             return ToolSprite;
+        }
+
+        public Texture2D CreateBoggusTexture() {
+            return boggus;
         }
     }
 }

@@ -20,16 +20,17 @@ namespace _2D_Game
         private List<Rectangle> rects; //any 
         private Texture2D hitboxTexture;
         private Timer toggleCooldown = new Timer(0.2);
-        private bool HitboxesOn = false;
-        private Color hitboxColor;
-        
+        private bool HitboxesOn = false; 
+        private Color hitboxColor; private bool HitBogsOn = false;
+        private Texture2D hitBogsTexture;
+
         public HitboxDisplayMode(Game1 game) {
             hitboxTexture = new Texture2D(game.GraphicsDevice, 1, 1);
             hitboxTexture.SetData<Color>(new Color[] { Color.White });
             myGame = game;
             boxes = RoomCollisionHandler.Instance.GetHitboxes();
             rects = RoomCollisionHandler.Instance.GetRectangles();
-
+            hitBogsTexture = PlayerSpriteFactory.Instance.CreateBoggusTexture();
         }
         //update hitbox locations and timer
         public void Update(GameTime gt) { 
@@ -40,9 +41,6 @@ namespace _2D_Game
         //Draw each hitbox in the game for better debugging
         public void DrawHitboxes(SpriteBatch spriteBatch) {
 
-            //myGame.player.HitBox.BoundingBox
-            // myGame.block.BoundingBox.BoundingBox
-            //myGame.
             if (HitboxesOn)
             {
                 foreach (IHitbox box in boxes)
@@ -80,7 +78,8 @@ namespace _2D_Game
                             hitboxColor = Color.White;
                             break;
                     }
-                    spriteBatch.Draw(hitboxTexture, box.BoundingBox, hitboxColor);
+                    if(HitBogsOn) spriteBatch.Draw(hitBogsTexture, box.BoundingBox, hitboxColor);
+                    else spriteBatch.Draw(hitboxTexture, box.BoundingBox, hitboxColor);
                 }
                 foreach (Rectangle rect in rects) {
                     spriteBatch.Draw(hitboxTexture, rect, Color.Orange);
@@ -96,5 +95,14 @@ namespace _2D_Game
                 toggleCooldown.Reset();
             }
         }
-}
+        public void ToggleHitBogs()
+        {
+            if (toggleCooldown.Ringing)
+            {
+                if (HitBogsOn) HitBogsOn = false;
+                else HitBogsOn = true;
+                toggleCooldown.Reset();
+            }
+        }
+    }
 }

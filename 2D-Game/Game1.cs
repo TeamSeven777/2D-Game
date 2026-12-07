@@ -47,6 +47,7 @@ namespace _2D_Game
         public AudioManager GameAudioManager;
         public DeathHandler deathHandler;
         public GameStateManager StateManager { get; private set; }
+        public Credits GameCredits { get; private set;  }
         public LeaderboardData leaderboardData;
         public LeaderboardDisplay leaderboardDisplay;
         public PlayerNameInput playerNameInput;
@@ -86,12 +87,12 @@ namespace _2D_Game
             middleOfScreen = new Vector2(roomWidth / 2, roomHeight / 2);
             int CellWidth = 60;
 
-            minimap = new Minimap(GraphicsDevice, new Point(10), CellWidth, roomWidth, roomHeight);
             worldWidth = roomWidth * 3;
             worldHeight = roomHeight * 3;
             Vector2 startRoomOrigin = new Vector2(0, worldHeight - roomHeight);
 
             background = Content.Load<Texture2D>("Images/FullMap2");
+            minimap = new Minimap(GraphicsDevice, new Point(10), CellWidth, roomWidth, roomHeight, background);
             startScreen = Content.Load<Texture2D>("Images/FourestSevenTitleCard-crop");
             endScreen = Content.Load<Texture2D>("Images/endScreen");
             hudFont = Content.Load<SpriteFont>("Fonts/pixelFont");
@@ -105,7 +106,8 @@ namespace _2D_Game
             ProjectileSpriteFactory.Instance.LoadTextures(Content);
             ObstacleSpriteFactory.Instance.LoadTextures(Content);
             DialogueFactory.Instance.LoadFonts(Content);
-            
+            GameCredits = new Credits(this, Content);
+
 
             player = new DefaultPlayer(startRoomOrigin + middleOfScreen);
             _statusDisplay = new StatusDisplay(this, hudFont);
@@ -123,7 +125,7 @@ namespace _2D_Game
             itemHotbar = new ItemHotbar(GraphicsDevice, new Point(GraphicsDevice.Viewport.Width/2 - 175, 620), 48, 7, inventorySlot, highlightSlot, spriteFont);
             pauseMenu = new PauseMenu(GraphicsDevice,this, new Rectangle(GraphicsDevice.Viewport.Width / 2 - 100, GraphicsDevice.Viewport.Height / 2 - 50, 200, 100), spriteFont);
 
-            Enemies.LoadContent(Content, startRoomOrigin);
+            Enemies.LoadContent();
 
             boundaries.Add(new Boundary(new Vector2(0, 0), new Vector2(0, worldHeight)));                      // left
             boundaries.Add(new Boundary(new Vector2(worldWidth, 0), new Vector2(worldWidth, worldHeight)));    // right
@@ -143,15 +145,14 @@ namespace _2D_Game
           
 
             hitboxMode = new HitboxDisplayMode(this);
-
+            
             //bog loading - needs to be initialized after Player and Camera (constructor uses them)
             bog = new Bog(this);
             bog.LoadContent(Content);
 
             // Load dungeon rooms and pass viewport dimensions
-            roomManager = new RoomManager(roomInitializer.LoadDungeon("Content/all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
+            roomManager = new RoomManager(roomInitializer.LoadDungeon(@"all_rooms.xml", Content, roomWidth, roomHeight), new Point(0,2));
             Playlist.Instance.ChangeSong(SongName.TitleTheme, true);
-
         }
 
         protected override void Update(GameTime gameTime)

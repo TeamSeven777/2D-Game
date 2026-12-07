@@ -20,9 +20,9 @@ Designated Meeting Time @ 4:30 Fridays In Person or Online
  5. Compilation Time
  6. Breadth of Features
 
-### Conflict Resoltuion
+### Conflict Resolution
  *What are our methods?*  
- 1. Discussion of conflict during meethings and compromising the matter
+ 1. Discussion of conflict during meetings and compromising the matter
  2. Meeting with instructor to arbitrate
 
  *How do we approach specific scenarios?*  
@@ -57,7 +57,7 @@ You play as Dr. Boggus in a Forest Campsite trying to find seven logs while coll
 |	U, GamePadLB		| Cycle Item Hotbar Left |
 |	I, GamePadRB		| Cycle Item Hotbar Right |
 |   	ESC, GamePadStart	| Pause 		  |
-| (On Pause, End)R, GamePadRB  	| Restart		  |
+| (On Pause, End)R, GamePadRS 	| Restart		  |
 | (On Pause, End)Q, GamePadBack	| Quit		  |
 |	(Start)X, GamePadStart	|Start Game|
 | 	(DEBUG) H   		| Show Hitboxes |
@@ -65,6 +65,7 @@ You play as Dr. Boggus in a Forest Campsite trying to find seven logs while coll
 |	(DEBUG) 0		|Mute Music|
 |	(DEBUG) - 		|Decrease Music Volume|
 |	(DEBUG) +		|Increase Music Volume|
+|	(DEBUG) B		|???|
 
 Mouse Input - can teleport to a grid by clicking on it in the minimap, and pause menu allows mouse clicks for options
 

@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -53,7 +54,7 @@ namespace _2D_Game
             myGame.itemHotbar.Update(gameTime);
             myGame.deathHandler.Update(gameTime);
             myGame.CurTime.Update(gameTime);
-            myGame._statusDisplay.Update();
+            myGame._statusDisplay.Update(gameTime);
 
             //~Whatever Else Actions~
             myGame.Enemies.Update(gameTime, myGame.player.Position);
@@ -73,10 +74,38 @@ namespace _2D_Game
         public void UpdateStart(GameTime gameTime)
         {
             UpdateControllers();
+            myGame.CurTime.Reset();//don't start stopwatch until game started
         }
         public void UpdateEnd(GameTime gameTime)
         {
             UpdateControllers();
+
+
+
+            myGame.player.Update(gameTime);
+            myGame.roomManager.Update(gameTime, myGame.player.Position);
+            myGame.Camera.Follow(myGame.player.Position);
+            RoomCollisionHandler.Instance.Update(gameTime);
+            myGame.hitboxMode.Update(gameTime);
+            myGame.StateManager.EndTextTimer.Update(gameTime);
+            foreach (IObstacle obstacle in myGame.roomManager.CurrentRoom.Obstacles)
+                if (obstacle is _2D_Class.Firepit) obstacle.Update(gameTime);
+            if (myGame.StateManager.EndTextTimer != null && myGame.StateManager.EndTextTimer.Ringing)
+            {
+                myGame.StateManager.EndDialogueCommand.Execute();
+                myGame.StateManager.EndTextTimer = new Timer(myGame.StateManager.EndTextDisplayTime);
+            }
+            if (!Playlist.Instance.isPlaying() && !myGame.GameCredits.CreditsActive && !myGame.GameCredits.CreditsDone) {
+                Playlist.Instance.ChangeSong(SongName.Credits, false);
+                myGame.GameCredits.CreditsActive = true;
+                myGame.StateManager.ActivateCredits();
+            }            
+        }
+        public void UpdateCredits(GameTime gameTime) {
+            UpdateControllers();
+            myGame.player.Update(gameTime);
+            myGame.roomManager.Update(gameTime, myGame.player.Position);
+            myGame.GameCredits.Update(gameTime);
             myGame.playerNameInput.Update(gameTime);
         }
         public void UpdateDialogue(GameTime gameTime)

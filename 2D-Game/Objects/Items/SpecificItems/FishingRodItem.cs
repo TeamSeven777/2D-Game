@@ -39,7 +39,7 @@ namespace _2D_Game
             {
                 RoomCollisionHandler.Instance.myGame.CurrentDialogue = DialogueFactory.Instance.CreateFishDialogue(3);
                 RoomCollisionHandler.Instance.myGame.StateManager.HandleDialogue();
-                ItemInventory.Instance.Add(RoomContentFactory.Instance.CreateItem("Berry"), 1);//TODO change so it is fish
+                ItemInventory.Instance.Add(RoomContentFactory.Instance.CreateItem("Fish"), 1);//TODO change so it is fish
             }
             //decrement bait
             ItemInventory.Instance.ChangeValue("Hotdog", -1);
