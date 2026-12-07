@@ -54,7 +54,7 @@ namespace _2D_Game
             myGame.itemHotbar.Update(gameTime);
             myGame.deathHandler.Update(gameTime);
             myGame.CurTime.Update(gameTime);
-            myGame._statusDisplay.Update();
+            myGame._statusDisplay.Update(gameTime);
 
             //~Whatever Else Actions~
             myGame.Enemies.Update(gameTime, myGame.player.Position);
