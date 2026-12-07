@@ -74,6 +74,7 @@ namespace _2D_Game
         public void UpdateStart(GameTime gameTime)
         {
             UpdateControllers();
+            myGame.CurTime.Reset();//don't start stopwatch until game started
         }
         public void UpdateEnd(GameTime gameTime)
         {
