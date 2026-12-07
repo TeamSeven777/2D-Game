@@ -79,20 +79,17 @@ namespace _2D_Game
         }
 
         public void UpdatePause(GameTime gameTime) 
-        {
+        {            
+            myGame.pauseMenu.Update(gameTime);
             UpdateControllers();
-            myGame.pauseMenu.Update(gameTime);            
         }
         public void UpdateStart(GameTime gameTime)
-        {
-            UpdateControllers();
+        {            
             myGame.CurTime.Reset();//don't start stopwatch until game started
+            UpdateControllers();
         }
         public void UpdateEnd(GameTime gameTime)
         {
-            UpdateControllers();
-
-
 
             myGame.player.Update(gameTime);
             myGame.roomManager.Update(gameTime, myGame.player.Position);
@@ -111,13 +108,14 @@ namespace _2D_Game
                 Playlist.Instance.ChangeSong(SongName.Credits, false);
                 myGame.GameCredits.CreditsActive = true;
                 myGame.StateManager.ActivateCredits();
-            }            
-        }
-        public void UpdateCredits(GameTime gameTime) {
+            }
             UpdateControllers();
+        }
+        public void UpdateCredits(GameTime gameTime) {           
             myGame.player.Update(gameTime);
             myGame.roomManager.Update(gameTime, myGame.player.Position);
             myGame.GameCredits.Update(gameTime);
+            UpdateControllers();
         }
         public void UpdateDialogue(GameTime gameTime)
         {
