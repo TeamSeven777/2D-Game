@@ -31,7 +31,7 @@ namespace _2D_Game
         public Dictionary<Point, Room> LoadDungeon(string filePath, ContentManager content, int width, int height)
         {
 
-            names = ["Door","Sign","Firepit","Door","Moveable_Block","Destructible_Block", "Boundary"];
+            names = ["Door","Sign","Firepit","Door","Moveable_Block","Destructible_Block","Boundary"];
             roomWidth = width;
             roomHeight = height;
 

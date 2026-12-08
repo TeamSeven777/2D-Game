@@ -23,6 +23,7 @@ namespace _2D_Class
         Texture2D FenceSprites;
         Texture2D FenceLongSprite;
         Texture2D BerryBushSprite;
+        Texture2D GrillSprite;
         private static ObstacleSpriteFactory instance = new ObstacleSpriteFactory();
 
         public static ObstacleSpriteFactory Instance
@@ -43,6 +44,7 @@ namespace _2D_Class
             FenceSprites = content.Load<Texture2D>("Sprites/fences");
             FenceLongSprite = content.Load<Texture2D>("Sprites/fencelong");
             BerryBushSprite = content.Load<Texture2D>("Sprites/BerryBush2");
+            GrillSprite = content.Load<Texture2D>("Sprites/grill");
         }
 
         /// <summary>
@@ -218,5 +220,12 @@ namespace _2D_Class
             sprite.Scale = new Vector2(2.0f);
             return sprite;
         }
+        public ISprite CreateGrillSprite()
+        {
+            ISprite sprite = new Sprite(GrillSprite, new Rectangle(0, 0, 64, 64));
+            sprite.Scale = new Vector2(2.0f);
+            return sprite;
+        }
+
     }
 }

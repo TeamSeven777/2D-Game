@@ -30,7 +30,7 @@ namespace _2D_Game
         {
             PlayerProjectileSpritesheet = content.Load<Texture2D>("Sprites/playerprojectiles");
             EnemyProjectileSpriteSheet = content.Load<Texture2D>("Sprites/enemy-projectiles");
-            ExplosionSprites = content.Load<Texture2D>("Sprites/tempexplosionsprites");
+            ExplosionSprites = content.Load<Texture2D>("Sprites/explosion");
         }
 
         /// <summary>
@@ -40,7 +40,7 @@ namespace _2D_Game
         /// <returns></returns>
         public ISprite CreateExplosionAnimation()
         {
-            ExplosionAnimation = new Animation(ExplosionSprites, TimeSpan.FromSeconds(0.25), new Vector2(95, 64), Vector2.Zero);
+            ExplosionAnimation = new Animation(ExplosionSprites, TimeSpan.FromSeconds(0.1), new Vector2(90, 90), Vector2.Zero, ExplosionSprites.Width,Animation.Style.Linear);
             Explosion = new AnimatedSprite(ExplosionAnimation, ExplosionSprites);
             return Explosion;
         }

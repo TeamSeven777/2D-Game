@@ -93,6 +93,10 @@ namespace _2D_Game
             {
                 block = new Obstacle(new Vector2(64), position, ObstacleSpriteFactory.Instance.CreateFirepitSprite(), false);
             }
+            else if (type.Equals("Grill", StringComparison.OrdinalIgnoreCase))
+            {
+                block = new Obstacle(new Vector2(64), position, ObstacleSpriteFactory.Instance.CreateGrillSprite(), false);
+            }
             else
             {
                 block = new Obstacle(new Vector2(25), position, ObstacleSpriteFactory.Instance.CreateOtherSprite(1));
