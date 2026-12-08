@@ -46,6 +46,7 @@ namespace _2D_Game
             else
             {
                 _spriteBatch.Draw(myGame.endScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+                myGame.playerNameInput.Draw(_spriteBatch);
             }
                 _spriteBatch.End();
         }

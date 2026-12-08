@@ -24,12 +24,12 @@ namespace _2D_Game
             filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, data);
             scores = new List<Tuple<string, string>>();
             stopwatch = stop;
-            Read(filePath);
+            Read();
         }
 
-        public void Read(string data)
+        public void Read()
         {
-            sr = new StreamReader(data);
+            sr = new StreamReader(filePath);
             //Loads the top 3 scores to display
             int i = 0;
             while (i < 10 && !sr.EndOfStream) {
@@ -59,9 +59,9 @@ namespace _2D_Game
             double newTime = ParseTime(stopwatch.ToString(false));
             int i = 0;
             bool inserted = false;
-            while (i+1 < scores.Count && !inserted)
+            while (i < scores.Count && !inserted)
             {
-                if(newTime < ParseTime(scores[i + 1].Item2))
+                if(newTime < ParseTime(scores[i].Item2))
                 {
                     scores.Insert(i, new Tuple<string, string>(name, stopwatch.ToString(false)));
                     inserted = true;
@@ -73,14 +73,8 @@ namespace _2D_Game
             }
             if (!inserted)
             {
-              scores.Insert(i+1, new Tuple<string, string>(name, stopwatch.ToString(false)));
+              scores.Add(new Tuple<string, string>(name, stopwatch.ToString(false)));
             }
-        }
-
-        public void AddCurTime(string name)
-        {
-            double newTime = ParseTime(stopwatch.ToString(false));
-            scores.Add(new Tuple<string, string>(name, stopwatch.ToString(false)));  
         }
 
         public int ParseTime(string time)
@@ -102,6 +96,10 @@ namespace _2D_Game
             return scores[index].Item1 + "\n" + scores[index].Item2;
         }
 
+        public List<Tuple<string,string>> GetData()
+        {
+            return scores;
+        }
 
 }
 }

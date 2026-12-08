@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -15,6 +16,7 @@ namespace _2D_Game
         private Dictionary<Tool, int> ammo;
         private HashSet<WorldItemKey> collectedWorldItems;
         private bool[,] visitedRooms;
+        private List<Tuple<string,string>> scoreData;
 
         private GameProgress() { }
 
@@ -27,6 +29,7 @@ namespace _2D_Game
                 ammo = WeaponInventory.Instance.GetKeys().ToDictionary(tool => tool, tool => WeaponInventory.Instance.GetAmmo(tool)),
                 collectedWorldItems = game.roomManager.GetCollectedItemKeys(),
                 visitedRooms = game.minimap.GetVisitedRooms(),
+                scoreData = game.leaderboardData.GetData()
             };
         }
 
@@ -50,6 +53,7 @@ namespace _2D_Game
 
             game.roomManager.RemoveCollectedItems(collectedWorldItems);
             game.minimap.RestoreVisitedRooms(visitedRooms);
+            game.leaderboardData.scores = scoreData;
         }
     }
 }

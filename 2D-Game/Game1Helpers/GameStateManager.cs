@@ -98,8 +98,7 @@ namespace _2D_Game
             Playlist.Instance.ChangeSong(SongName.Credits, false);
             myGame.GameCredits.CreditsActive = true;
         }
-
-        }    
+    
         public void ResetGame()
         {
             myGame.ResetGame();

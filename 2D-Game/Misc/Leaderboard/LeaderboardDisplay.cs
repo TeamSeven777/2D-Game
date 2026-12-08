@@ -29,9 +29,16 @@ namespace _2D_Game
                     sb.DrawString(font, data.ToString(i), new Vector2(950, 240 + 80 * i), Color.White, 0.0f, Vector2.Zero, 1.5f, SpriteEffects.None, 0.0f);
                 }
             }
-            else
+            else if(data.scores.Count == 0)
             {
                 sb.DrawString(font, "No Scores \nto Display", new Vector2(950, 240), Color.White, 0.0f, Vector2.Zero, 1.5f, SpriteEffects.None, 0.0f);
+            }
+            else
+            {
+                for (int i = 0; i < data.scores.Count; i++)
+                {
+                    sb.DrawString(font, data.ToString(i), new Vector2(950, 240 + 80 * i), Color.White, 0.0f, Vector2.Zero, 1.5f, SpriteEffects.None, 0.0f);
+                }
             }
         }
     }

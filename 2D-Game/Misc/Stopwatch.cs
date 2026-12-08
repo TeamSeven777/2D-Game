@@ -12,9 +12,6 @@ namespace _2D_Game
 {
     public class Stopwatch
 {
-        private double milliseconds = 0.0;
-        private double seconds = 0.0;
-        private double minutes = 0.0;
         public TimeSpan Time;
         private int milliseconds = 0; 
         private int seconds = 0; 

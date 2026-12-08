@@ -109,6 +109,10 @@ namespace _2D_Game
                 myGame.GameCredits.CreditsActive = true;
                 myGame.StateManager.ActivateCredits();
             }
+            if(myGame.GameCredits.CreditsActive && myGame.GameCredits.CreditsDone)
+            {
+                myGame.StateManager.ActivateCredits();
+            }
             UpdateControllers();
         }
         public void UpdateCredits(GameTime gameTime) {           

@@ -18,7 +18,7 @@ namespace _2D_Game
         int CurrentIndex = 0;
         float inputCooldown = 0.0f;
         SpriteFont font;
-        private readonly LeaderboardData data;
+        private LeaderboardData data;
         private readonly GameStateManager stateManager;
         float opacity = 0.0f;
 
@@ -58,14 +58,15 @@ namespace _2D_Game
                             CurrentIndex++;
                             CurrentAlphabet = Array.IndexOf(alphabet, name[CurrentIndex]);
                         }
-                        if (CurrentIndex >= name.Count() -1)
+                        else
                         {
-                            if(data.scores.Count > 0)
-                                data.InsertCurTime(new string(name));
-                            else
-                                data.AddCurTime(new string(name));
-                            stateManager.ResetGame();
+                            CurrentIndex++;
+                        }
+                        if (CurrentIndex >= name.Count())
+                        {
+                            data.InsertCurTime(new string(name));
                             data.Write();
+                            stateManager.ResetGame();
                         }
                         break;
                     case (Direction.Left):
@@ -86,9 +87,9 @@ namespace _2D_Game
 
         public void Draw(SpriteBatch sb)
         {
-            if (stateManager.CurrentState == GameState.End)
+            if (stateManager.CurrentState == GameState.Credits)
             {
-                sb.DrawString(font, "Enter your name:", new Vector2(540, 600), Color.White);
+                sb.DrawString(font, "Enter your name:", new Vector2(450, 550), Color.White);
                 for (int i = 0; i < name.Length; i++)
                 {
                     sb.DrawString(font, name[i].ToString(), new Vector2(500 + 10 * i, 600), Color.White);
