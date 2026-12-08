@@ -1,80 +1,101 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace _2D_Game
 {
     public class PauseMenu
     {
-        GraphicsDevice GD;
-        Game1 MyGame;
-        List<Tuple<Rectangle, ButtonType, Texture2D>> ButtonReigons;
-        Texture2D Screen;
-        SpriteFont font;
-
         public enum ButtonType { Resume, Reset, Quit }
+
+        private class PauseButton
+        {
+            public Rectangle Bounds { get; }
+            public ButtonType Type { get; }
+            public bool Hovered { get; set; }
+
+            public PauseButton(Rectangle bounds, ButtonType type)
+            {
+                Bounds = bounds;
+                Type = type;
+            }
+        }
+
+        private const int ButtonSpacing = 200;
+        private static readonly Vector2 ButtonTextOffset = new Vector2(25, 33);
+        private static readonly Vector2 ControlsOrigin = new Vector2(20, 280);
+        private const int ControlsLineHeight = 30;
+        private static readonly string[] ControlLines =
+        {
+            "Controls",
+            "Move: Arrow Keys",
+            "Interact / Use Item: Spacebar",
+            "Fist: Z",
+            "Stick: 1",
+            "Fire Ranged Weapon: 2",
+            "Swap Ranged Weapon: Y",
+            "Moonwalk: ???",
+        };
+
+        private readonly GraphicsDevice GD;
+        private readonly Game1 MyGame;
+        private readonly List<PauseButton> buttons;
+        private readonly Texture2D pixel;
+        private readonly SpriteFont font;
 
         public PauseMenu(GraphicsDevice gd, Game1 game, Rectangle button, SpriteFont f = null)
         {
             GD = gd;
             MyGame = game;
-            Screen = new Texture2D(gd, 1, 1);
-            ButtonReigons = new List<Tuple<Rectangle, ButtonType, Texture2D>>();
-            ButtonReigons.Add(new Tuple<Rectangle, ButtonType, Texture2D>(new Rectangle(button.X, button.Y - 200, button.Width, button.Height), ButtonType.Reset, new Texture2D(gd, 1, 1)));
-            ButtonReigons.Add(new Tuple<Rectangle, ButtonType, Texture2D>(button, ButtonType.Resume, new Texture2D(gd, 1, 1)));
-            ButtonReigons.Add(new Tuple<Rectangle, ButtonType, Texture2D>(new Rectangle(button.X, button.Y + 200, button.Width, button.Height), ButtonType.Quit, new Texture2D(gd, 1, 1)));
             font = f;
+            pixel = new Texture2D(gd, 1, 1);
+            pixel.SetData([Color.White]);
 
-
-            Screen.SetData([Color.White]);
-            foreach (Tuple<Rectangle, ButtonType, Texture2D> x in ButtonReigons)
+            buttons = new List<PauseButton>
             {
-                x.Item3.SetData([Color.White]);
-            }
+                CreateButton(button, -ButtonSpacing, ButtonType.Reset),
+                CreateButton(button, 0, ButtonType.Resume),
+                CreateButton(button, ButtonSpacing, ButtonType.Quit),
+            };
         }
-        
+
+        private static PauseButton CreateButton(Rectangle template, int yOffset, ButtonType type)
+        {
+            Rectangle bounds = template;
+            bounds.Offset(0, yOffset);
+            return new PauseButton(bounds, type);
+        }
+
         public void TryClickBox()
         {
             MouseState mouse = Mouse.GetState();
-            foreach (Tuple<Rectangle, ButtonType, Texture2D> x in ButtonReigons)
-            {
-                if (x.Item1.Intersects(new Rectangle(mouse.Position, new Point(1, 1))))
-                {
-                    x.Item3.SetData([Color.Wheat]);
-                    if (mouse.LeftButton == ButtonState.Pressed)
-                    {
-                        HandleButtonLogic(x.Item2);
-                    }
-                }
-                else
-                {
-                    x.Item3.SetData([Color.White]);
-                }
+            bool clicked = mouse.LeftButton == ButtonState.Pressed;
 
+            foreach (PauseButton button in buttons)
+            {
+                button.Hovered = button.Bounds.Contains(mouse.Position);
+                if (button.Hovered && clicked)
+                {
+                    HandleButtonLogic(button.Type);
+                }
             }
         }
+
         /// <summary>
         /// Will perform certain functions based on <paramref name="x"/>'s button type
         /// </summary>
-        /// <param name="x"></param>
         public void HandleButtonLogic(ButtonType x)
         {
             switch (x)
             {
-                case (ButtonType.Resume):
+                case ButtonType.Resume:
                     MyGame.StateManager.TogglePause();
                     break;
-                case (ButtonType.Reset):
+                case ButtonType.Reset:
                     MyGame.ResetGame();
                     break;
-                case (ButtonType.Quit):
+                case ButtonType.Quit:
                     MyGame.Exit();
                     break;
             }
@@ -84,24 +105,29 @@ namespace _2D_Game
         {
             TryClickBox();
         }
+
         public void Draw(SpriteBatch sb)
         {
-            sb.Draw(Screen, new Rectangle(0, 0, GD.Viewport.Width, GD.Viewport.Height), Color.Black * 0.8f);
-            for (int i = 0; i < ButtonReigons.Count; i++)
+            sb.Draw(pixel, new Rectangle(0, 0, GD.Viewport.Width, GD.Viewport.Height), Color.Black * 0.8f);
+            foreach (PauseButton button in buttons)
             {
-                sb.Draw(ButtonReigons[i].Item3, ButtonReigons[i].Item1, Color.White);
-                Vector2 textPosition = new Vector2(ButtonReigons[i].Item1.X + 25, ButtonReigons[i].Item1.Y + 33);
-                sb.DrawString(font, ButtonReigons[i].Item2.ToString(), textPosition, Color.Black);
+                DrawButton(sb, button);
             }
-            sb.DrawString(font, "Controls", new Vector2(20, 280), Color.White);
-            sb.DrawString(font, "Move: Arrow Keys", new Vector2(20, 310), Color.White);
-            sb.DrawString(font, "Interact / Use Item: Spacebar", new Vector2(20, 340), Color.White);
-            sb.DrawString(font, "Fist: Z", new Vector2(20, 370), Color.White);
-            sb.DrawString(font, "Stick: 1", new Vector2(20, 400), Color.White);
-            sb.DrawString(font, "Fire Ranged Weapon: 2", new Vector2(20, 430), Color.White);
-            sb.DrawString(font, "Swap Ranged Weapon: Y", new Vector2(20, 460), Color.White);
-            sb.DrawString(font, "Moonwalk: ???", new Vector2(20, 490), Color.White);
+            DrawControls(sb);
+        }
 
+        private void DrawButton(SpriteBatch sb, PauseButton button)
+        {
+            sb.Draw(pixel, button.Bounds, button.Hovered ? Color.Wheat : Color.White);
+            sb.DrawString(font, button.Type.ToString(), button.Bounds.Location.ToVector2() + ButtonTextOffset, Color.Black);
+        }
+
+        private void DrawControls(SpriteBatch sb)
+        {
+            for (int i = 0; i < ControlLines.Length; i++)
+            {
+                sb.DrawString(font, ControlLines[i], ControlsOrigin + new Vector2(0, i * ControlsLineHeight), Color.White);
+            }
         }
     }
 }

@@ -61,13 +61,14 @@ You play as Dr. Boggus in a Forest Campsite trying to find seven logs while coll
 | (On Pause, End)Q, GamePadBack	| Quit		  |
 |	(Start)X, GamePadStart	|Start Game|
 | 	(DEBUG) H   		| Show Hitboxes |
-| 	(DEBUG) E   		| Take Damage   |
 |	(DEBUG) 0		|Mute Music|
 |	(DEBUG) - 		|Decrease Music Volume|
 |	(DEBUG) +		|Increase Music Volume|
 |	(DEBUG) B		|???|
+| (Cheat)G+M+L			| Gives the player 7 logs |
+| (Cheat)G+M+T			|Toggle minimap teleport  |
 
-Mouse Input - can teleport to a grid by clicking on it in the minimap, and pause menu allows mouse clicks for options
+Mouse Input - can teleport to a grid by clicking on it in the minimap (if enabled), and pause menu allows mouse clicks for options
 
 
 The majority of the art, music, sounds are all custom-made by members of the team.

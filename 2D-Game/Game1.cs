@@ -112,7 +112,6 @@ namespace _2D_Game
             player = new DefaultPlayer(startRoomOrigin + middleOfScreen);
             _statusDisplay = new StatusDisplay(this, hudFont);
             Camera.Follow(player.Position);
-           // gameGPS = new GameGPS(player.Position, roomWidth, roomHeight);
 
 
             ItemInventory.Instance.LoadContent(Content, roomInitializer.CurrentRoom);
@@ -169,9 +168,12 @@ namespace _2D_Game
             StateManager.Draw(gameTime, _spriteBatch);
             base.Draw(gameTime);
         }
-        public void ResetGame()
+
+        public void ResetGame(bool keepProgress = false)
         {
+            GameProgress progress = keepProgress ? GameProgress.Capture(this) : null;
             Initialize();
+            progress?.Restore(this);
         }
     }
 }

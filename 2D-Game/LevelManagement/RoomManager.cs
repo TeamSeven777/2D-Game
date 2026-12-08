@@ -12,6 +12,7 @@ namespace _2D_Game
     public class RoomManager
     {
         private readonly Dictionary<Point, Room> rooms = new();
+        private readonly Dictionary<Point, List<WorldItem>> initialItems;
         public Room CurrentRoom { get; private set; }
         string[] names;
         private int roomWidth;
@@ -22,6 +23,8 @@ namespace _2D_Game
         public RoomManager(Dictionary<Point, Room> rooms, Point initRoom)
         {
             this.rooms = rooms;
+            // Picked-up items are deleted from room.Items, so remember the full set to tell what was collected
+            initialItems = rooms.ToDictionary(pair => pair.Key, pair => pair.Value.Items.ToList());
             // Set initial starting room (bottom-left-most room is [0,2])
             CurrentRoom = rooms.ContainsKey(initRoom) ? rooms[initRoom] : null;
             roomWidth = CurrentRoom.BottomRight.X;
@@ -71,6 +74,41 @@ namespace _2D_Game
                 .Where(item => !item.IsCollected && item.ItemData?.Name == itemName)
                 .Select(item => item.Position);
         }
+
+        /// <summary>
+        /// Keys of every world item that was in the dungeon when it loaded but has since been picked up
+        /// </summary>
+        public HashSet<WorldItemKey> GetCollectedItemKeys()
+        {
+            var collected = new HashSet<WorldItemKey>();
+            foreach (var (gridPos, original) in initialItems)
+            {
+                foreach (var item in original)
+                {
+                    if (item.IsCollected || !rooms[gridPos].Items.Contains(item))
+                        collected.Add(KeyFor(gridPos, item));
+                }
+            }
+            return collected;
+        }
+
+        /// <summary>
+        /// Takes items matching <paramref name="collected"/> out of the world so they can't be picked up again
+        /// </summary>
+        public void RemoveCollectedItems(HashSet<WorldItemKey> collected)
+        {
+            foreach (var (gridPos, room) in rooms)
+            {
+                foreach (var item in room.Items.Where(item => collected.Contains(KeyFor(gridPos, item))).ToList())
+                {
+                    item.IsCollected = true;
+                    room.Items.Remove(item);
+                    RoomCollisionHandler.Instance.Remove(item);
+                }
+            }
+        }
+
+        private static WorldItemKey KeyFor(Point gridPos, WorldItem item) => new(gridPos, item.ItemData?.Name, item.Position);
 
         public void Draw(SpriteBatch spriteBatch)
         {

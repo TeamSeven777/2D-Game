@@ -25,8 +25,6 @@ namespace _2D_Game
                 RegisterCommand(Keys.Right, new RightCommand(myGame));
                 RegisterCommand(Keys.S, new DownCommand(myGame));
                 RegisterCommand(Keys.Down, new DownCommand(myGame));
-               //RegisterCommand(Keys.Q, new QuitCommand(myGame));
-                //RegisterCommand(Keys.R, new ResetCommand(myGame));
                 RegisterCommand(Keys.Y, new SwapRangedWeaponCommand(myGame));
                 RegisterCommand(Keys.U, new PreviousItemCommand(myGame));
                 RegisterCommand(Keys.I, new NextItemCommand(myGame));
@@ -43,6 +41,10 @@ namespace _2D_Game
                 RegisterCommand(Keys.D0, new ToggleSongMuteCommand(myGame));
                 RegisterCommand(Keys.OemMinus, new DecreaseSongVolumeCommand(myGame));
                 RegisterCommand(Keys.OemPlus, new IncreaseSongVolumeCommand(myGame));
+                RegisterCommand(Keys.G, new Cheat1Command(myGame));
+                RegisterCommand(Keys.M, new Cheat2Command(myGame));
+                RegisterCommand(Keys.L, new Cheat3Command(myGame));
+                RegisterCommand(Keys.T, new Cheat4Command(myGame));
             }
             else if (controllerMode == ControllerMode.EndMode)
             {
