@@ -109,12 +109,17 @@ namespace _2D_Game
                 myGame.GameCredits.CreditsActive = true;
                 myGame.StateManager.ActivateCredits();
             }
+            if(myGame.GameCredits.CreditsActive && myGame.GameCredits.CreditsDone)
+            {
+                myGame.StateManager.ActivateCredits();
+            }
             UpdateControllers();
         }
         public void UpdateCredits(GameTime gameTime) {           
             myGame.player.Update(gameTime);
             myGame.roomManager.Update(gameTime, myGame.player.Position);
             myGame.GameCredits.Update(gameTime);
+            myGame.playerNameInput.Update(gameTime);
             UpdateControllers();
         }
         public void UpdateDialogue(GameTime gameTime)

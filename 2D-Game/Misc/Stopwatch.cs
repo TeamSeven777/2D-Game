@@ -62,10 +62,17 @@ namespace _2D_Game
             minutes = 0;
         }
 
-        override public string ToString()
+        public string ToString(bool includeTimeEquals = true)
         {
-            string counter = $" Time = {minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
-
+            string counter;
+            if (includeTimeEquals)
+            {
+                counter = $" Time = {minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
+            }
+            else
+            {
+                counter = $"{minutes.ToString("00")} : {seconds.ToString("00")} : {milliseconds.ToString("00")}";
+            }
             return counter;
         }
     }

@@ -46,6 +46,7 @@ namespace _2D_Game
             else
             {
                 _spriteBatch.Draw(myGame.endScreen, new Rectangle(0, 0, myGame.roomWidth, myGame.roomHeight), Color.White);
+                myGame.playerNameInput.Draw(_spriteBatch);
             }
                 _spriteBatch.End();
         }
@@ -90,7 +91,11 @@ namespace _2D_Game
             if (!myGame.bog.InBog) myGame.minimap.Draw(_spriteBatch, myGame.player.Position, myGame.roomManager.GetItemPositions("Log"));
             myGame.weaponHotbar.Draw(_spriteBatch);
             myGame.itemHotbar.Draw(_spriteBatch);
-            if (myGame.StateManager.CurrentState == GameState.Pause) myGame.pauseMenu.Draw(_spriteBatch);
+            if (myGame.StateManager.CurrentState == GameState.Pause)
+            {
+                myGame.pauseMenu.Draw(_spriteBatch);
+                myGame.leaderboardDisplay.Draw(_spriteBatch);
+            }
             myGame.CurrentDialogue.Draw(_spriteBatch, new Vector2(myGame.middleOfScreen.X, myGame.middleOfScreen.Y + myGame.roomHeight / 4)); //draw 3/4 down screen in middle
             myGame.deathHandler.Draw(_spriteBatch);
             _spriteBatch.End();

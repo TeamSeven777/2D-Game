@@ -48,6 +48,9 @@ namespace _2D_Game
         public DeathHandler deathHandler;
         public GameStateManager StateManager { get; private set; }
         public Credits GameCredits { get; private set;  }
+        public LeaderboardData leaderboardData;
+        public LeaderboardDisplay leaderboardDisplay;
+        public PlayerNameInput playerNameInput;
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -94,6 +97,9 @@ namespace _2D_Game
             endScreen = Content.Load<Texture2D>("Images/endScreen");
             hudFont = Content.Load<SpriteFont>("Fonts/pixelFont");
             CurTime = new Stopwatch(hudFont);
+            leaderboardData = new LeaderboardData("besttimes.txt",CurTime);
+            leaderboardDisplay = new LeaderboardDisplay(hudFont,leaderboardData);
+            playerNameInput = new PlayerNameInput(hudFont,leaderboardData, StateManager);
             Camera = new Camera(roomWidth, roomHeight, worldWidth, worldHeight);
 
             PlayerSpriteFactory.Instance.LoadTextures(Content);
