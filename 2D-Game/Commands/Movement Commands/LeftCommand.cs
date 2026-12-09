@@ -19,7 +19,8 @@ namespace _2D_Game
 
         public void Execute()
         {
-            myGame.player.MoveLeft();
+            if (myGame.StateManager.CurrentState == GameState.Playing)
+                myGame.player.MoveLeft();
             if (myGame.StateManager.CurrentState == GameState.Credits) myGame.playerNameInput.RecieveInput(Direction.Left);
         }
 

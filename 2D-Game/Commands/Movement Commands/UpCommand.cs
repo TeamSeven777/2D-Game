@@ -17,6 +17,7 @@ namespace _2D_Game
 
         public void Execute()
         {
+            if(myGame.StateManager.CurrentState ==GameState.Playing)
             myGame.player.MoveUp();
             if(myGame.StateManager.CurrentState == GameState.Credits) myGame.playerNameInput.RecieveInput(Direction.Up);
         }
