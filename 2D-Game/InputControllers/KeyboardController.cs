@@ -51,10 +51,10 @@ namespace _2D_Game
             {
                 RegisterCommand(Keys.Q, new QuitCommand(myGame));
                 RegisterCommand(Keys.R, new ResetCommand(myGame));
-                RegisterCommand(Keys.W, new UpCommand(myGame));
-                RegisterCommand(Keys.S, new DownCommand(myGame));
-                RegisterCommand(Keys.A, new LeftCommand(myGame));
-                RegisterCommand(Keys.D, new RightCommand(myGame));
+                RegisterCommand(Keys.W, new NameInputUpCommand(myGame));
+                RegisterCommand(Keys.S, new NameInputDownCommand(myGame));
+                RegisterCommand(Keys.A, new NameInputLeftCommand(myGame));
+                RegisterCommand(Keys.D, new NameInputRightCommand(myGame));
                 RegisterCommand(Keys.OemSemicolon, new SkipCreditsCommand(myGame));
             }
             else if (controllerMode == ControllerMode.StartMode)
