@@ -35,6 +35,10 @@ namespace _2D_Game
             {
                 RegisterCommand(Buttons.Back, new QuitCommand(myGame));
                 RegisterCommand(Buttons.RightStick, new ResetCommand(myGame));
+                RegisterCommand(Buttons.DPadUp, new NameInputUpCommand(myGame));
+                RegisterCommand(Buttons.DPadDown, new NameInputDownCommand(myGame));
+                RegisterCommand(Buttons.DPadLeft, new NameInputLeftCommand(myGame));
+                RegisterCommand(Buttons.DPadRight, new NameInputRightCommand(myGame));
             }
             else if (controllerMode == ControllerMode.StartMode)
             {
