@@ -36,13 +36,16 @@ namespace _2D_Game
                     active = true;
                 }
                 if(opacity >= 1)
-                {
-                    MyGame.player.Position = new Vector2(MyGame.roomWidth / 2, 2 * (MyGame.roomHeight) + (MyGame.roomHeight / 2));
+                {                   
                     MyGame.player.Health = 10;
                     MyGame.player.stateMachine.UnKillPlayer();
                     opacity = 0;
                     active = false;
                     Reset();
+                    int startX = 540; int startY = 1750;
+                    MyGame.player.Position = new Vector2(startX, startY);//TODO hardcoded for now
+                    MyGame.player.NextPosition = new Vector2(startX, startY);//TODO hardcoded for now
+                    MyGame.player.PreviousPosition = new Vector2(startX, startY);//TODO hardcoded for now
                 }
             }
         }

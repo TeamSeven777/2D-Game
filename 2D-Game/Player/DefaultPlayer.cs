@@ -90,7 +90,6 @@ namespace _2D_Game
                     Playlist.Instance.PlayPreviousSong(true);
                     MJMode = false;
                 }
-
                 //Player will be damaged based on duration
                 if (hasIFrames)
                 {
