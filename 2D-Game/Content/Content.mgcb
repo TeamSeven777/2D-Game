@@ -92,6 +92,19 @@
 /processorParam:Version=3.8.5.0
 /build:Images/boggus.png
 
+#begin Images/boggusVillager.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/boggusVillager.jpg
+
 #begin Images/cheesecake.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -117,6 +130,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.0
 /build:Images/chess.png
+
+#begin Images/chuddus.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/chuddus.jpg
 
 #begin Images/dining.jpg
 /importer:TextureImporter
@@ -248,6 +274,19 @@
 /processorParam:Version=3.8.5.0
 /build:Images/gameBackground.png
 
+#begin Images/invertedBoggus.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/invertedBoggus.jpg
+
 #begin Images/joe.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -287,6 +326,19 @@
 /processorParam:Version=3.8.5.0
 /build:Images/Key.png
 
+#begin Images/laserEyeBoggus.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/laserEyeBoggus.jpg
+
 #begin Images/Log.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -325,6 +377,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.0
 /build:Images/nobles.png
+
+#begin Images/nokiaBoggus.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/nokiaBoggus.jpg
 
 #begin Images/nuclear.png
 /importer:TextureImporter
@@ -378,6 +443,19 @@
 /processorParam:Version=3.8.5.0
 /build:Images/speedshoe.png
 
+#begin Images/spoggus.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/spoggus.png
+
 #begin Images/startScreen.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -403,6 +481,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.0
 /build:Images/tuff.png
+
+#begin Images/wideEyedBoggus.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.0
+/build:Images/wideEyedBoggus.jpg
 
 #begin Music/Billie Jean (shortened).mp3
 /importer:Mp3Importer

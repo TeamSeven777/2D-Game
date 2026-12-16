@@ -120,6 +120,7 @@ namespace _2D_Game
             myGame.roomManager.Update(gameTime, myGame.player.Position);
             myGame.GameCredits.Update(gameTime);
             myGame.playerNameInput.Update(gameTime);
+            myGame.hitboxMode.Update(gameTime);
             UpdateControllers();
         }
         public void UpdateDialogue(GameTime gameTime)

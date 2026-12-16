@@ -14,7 +14,8 @@ namespace _2D_Game
         private Texture2D PlayerSpritesheet;
         private Texture2D Stick;
         private Texture2D SlingshotSprite;
-        private Texture2D boggus;
+        private List<Texture2D> boggi;
+        private Texture2D joe;
         private int spriteSize = 32*16; //for player
         private TimeSpan FrameDelay;
 
@@ -30,7 +31,16 @@ namespace _2D_Game
             PlayerSpritesheet = content.Load<Texture2D>("Sprites/Player_Sheet");
             Stick = content.Load<Texture2D>("Sprites/Stick");
             SlingshotSprite = content.Load<Texture2D>("Sprites/slingshot");
-            boggus = content.Load<Texture2D>("Images/boggus");
+            boggi = new List<Texture2D>();
+            boggi.Add(content.Load<Texture2D>("Images/boggus"));
+            boggi.Add(content.Load<Texture2D>("Images/wideEyedBoggus"));
+            boggi.Add(content.Load<Texture2D>("Images/spoggus"));
+            boggi.Add(content.Load<Texture2D>("Images/laserEyeBoggus"));
+            boggi.Add(content.Load<Texture2D>("Images/nokiaBoggus"));
+            boggi.Add(content.Load<Texture2D>("Images/chuddus"));
+            boggi.Add(content.Load<Texture2D>("Images/invertedBoggus"));
+            boggi.Add(content.Load<Texture2D>("Images/boggusVillager"));
+            joe = content.Load<Texture2D>("Images/joe");
         }
 
         //idle animations
@@ -208,8 +218,11 @@ namespace _2D_Game
             return ToolSprite;
         }
 
-        public Texture2D CreateBoggusTexture() {
-            return boggus;
+        public List<Texture2D> CreateBoggiTexture() {
+            return boggi;
+        }
+        public Texture2D CreateJoeTexture() {
+            return joe;
         }
     }
 }
