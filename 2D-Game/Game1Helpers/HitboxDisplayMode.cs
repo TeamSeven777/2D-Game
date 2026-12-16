@@ -23,6 +23,9 @@ namespace _2D_Game
         private bool HitboxesOn = false; 
         private Color hitboxColor; private bool HitBogsOn = false;
         private Texture2D hitBogsTexture;
+        private List<Texture2D> discoTextures;
+        private Timer discoTimer;
+        private int discoIndex;
 
         public HitboxDisplayMode(Game1 game) {
             hitboxTexture = new Texture2D(game.GraphicsDevice, 1, 1);
@@ -30,13 +33,22 @@ namespace _2D_Game
             myGame = game;
             boxes = RoomCollisionHandler.Instance.GetHitboxes();
             rects = RoomCollisionHandler.Instance.GetRectangles();
-            hitBogsTexture = PlayerSpriteFactory.Instance.CreateBoggusTexture();
+            discoTextures = PlayerSpriteFactory.Instance.CreateBoggiTexture();
+            discoTimer = new Timer(1);
+            discoIndex = 0;
         }
         //update hitbox locations and timer
         public void Update(GameTime gt) { 
             toggleCooldown.Update(gt);
             boxes = RoomCollisionHandler.Instance.GetHitboxes();
             rects = RoomCollisionHandler.Instance.GetRectangles();
+            discoTimer.Update(gt);
+            if (discoTimer.Ringing)
+            {
+                discoTimer.Reset();
+                discoIndex++;
+                if (discoIndex >= discoTextures.Count) discoIndex = 0;
+            }
         }
         //Draw each hitbox in the game for better debugging
         public void DrawHitboxes(SpriteBatch spriteBatch) {
@@ -78,7 +90,7 @@ namespace _2D_Game
                             hitboxColor = Color.White;
                             break;
                     }
-                    if(HitBogsOn) spriteBatch.Draw(hitBogsTexture, box.BoundingBox, hitboxColor);
+                    if(HitBogsOn) spriteBatch.Draw(discoTextures[discoIndex], box.BoundingBox, hitboxColor);
                     else spriteBatch.Draw(hitboxTexture, box.BoundingBox, hitboxColor);
                 }
                 foreach (Rectangle rect in rects) {
