@@ -37,7 +37,12 @@ namespace _2D_Game
                 }
                 if(opacity >= 1)
                 {
-                    MyGame.ResetGame(keepProgress: true);
+                    MyGame.player.Position = new Vector2(MyGame.roomWidth / 2, 2 * (MyGame.roomHeight) + (MyGame.roomHeight / 2));
+                    MyGame.player.Health = 10;
+                    MyGame.player.stateMachine.UnKillPlayer();
+                    opacity = 0;
+                    active = false;
+                    Reset();
                 }
             }
         }
@@ -54,7 +59,10 @@ namespace _2D_Game
             }
         }
 
-
+        public void Reset()
+        {
+            timer = new(1);
+        }
 
 }
 

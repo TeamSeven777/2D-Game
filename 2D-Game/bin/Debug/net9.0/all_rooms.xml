@@ -190,6 +190,7 @@
 		<Obstacles>
 			<Entity Type ="Tree1" X="200" Y="300"/>
 			<Entity Type ="Tree1" X="250" Y="550"/>
+			<Entity Type ="Grill" X="825" Y="415"/>
 		</Obstacles>
 	</Room>
 	<!--Room 3 (1, 0) -->

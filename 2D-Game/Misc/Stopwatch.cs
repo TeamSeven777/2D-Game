@@ -61,7 +61,6 @@ namespace _2D_Game
             seconds = 0;
             minutes = 0;
         }
-
         public string ToString(bool includeTimeEquals = true)
         {
             string counter;

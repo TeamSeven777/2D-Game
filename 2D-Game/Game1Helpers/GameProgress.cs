@@ -17,6 +17,7 @@ namespace _2D_Game
         private HashSet<WorldItemKey> collectedWorldItems;
         private bool[,] visitedRooms;
         private List<Tuple<string,string>> scoreData;
+        private TimeSpan stopwatch;
 
         private GameProgress() { }
 
@@ -27,6 +28,7 @@ namespace _2D_Game
                 logsInFire = game.StateManager.LogsInFire,
                 items = ItemInventory.Instance.items.Values.ToList(),
                 ammo = WeaponInventory.Instance.GetKeys().ToDictionary(tool => tool, tool => WeaponInventory.Instance.GetAmmo(tool)),
+                stopwatch = game.CurTime.Time,
                 collectedWorldItems = game.roomManager.GetCollectedItemKeys(),
                 visitedRooms = game.minimap.GetVisitedRooms(),
                 scoreData = game.leaderboardData.GetData()
@@ -54,6 +56,7 @@ namespace _2D_Game
             game.roomManager.RemoveCollectedItems(collectedWorldItems);
             game.minimap.RestoreVisitedRooms(visitedRooms);
             game.leaderboardData.scores = scoreData;
+            game.CurTime.Time = stopwatch;
         }
     }
 }

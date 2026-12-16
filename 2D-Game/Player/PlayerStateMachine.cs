@@ -89,6 +89,19 @@ namespace _2D_Game
             CurrPlayerState.PlayerSprite.Color = Color.Red;
             Player.MoveDown();
         }
+
+        public void UnKillPlayer()
+        {
+            isDead = false;
+            if (CurrPlayerState.GetType() == typeof(DeadPlayerState)) 
+                CurrPlayerState = new IdlePlayerState(this);
+            direction = Direction.Down;
+            toolEquiped = new NoTool();
+            toolUsed = Tool.None;
+            CurrPlayerState = new IdlePlayerState(this);
+            hitboxOwnerRemovalQueue = new Queue<IHitboxOwner>();
+            Player.UnKillPlayer();
+        }
         //
 
         public void Update(GameTime gt)

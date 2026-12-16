@@ -207,5 +207,10 @@ namespace _2D_Game
             PreviousPosition = target;
             Hitbox.BoundingBox = new Rectangle((int)Position.X - Hitbox.BoundingBox.Width / 2, (int)Position.Y - Hitbox.BoundingBox.Height / 4, Hitbox.BoundingBox.Width, Hitbox.BoundingBox.Height);
         }
+
+        public void UnKillPlayer()
+        {
+            playerDead = false;
+        }
     }
 }
